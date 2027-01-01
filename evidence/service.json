@@ -1,0 +1,246 @@
+{
+  "distribution": {
+    "east": 20,
+    "west": 20
+  },
+  "cache": {
+    "cold": {
+      "ms": 132.8,
+      "status": 200,
+      "node": "west",
+      "request": "c3ce405a-91ac-48cf-8e1b-bfb338c8074a",
+      "replayed": null,
+      "version": 1,
+      "counters": [
+        {
+          "hit": 38,
+          "miss": 4,
+          "offline": 0
+        },
+        {
+          "hit": 38,
+          "miss": 5,
+          "offline": 0
+        }
+      ]
+    },
+    "warm": {
+      "ms": 130.6,
+      "status": 200,
+      "node": "east",
+      "request": "634d96c3-0a5d-4d19-adfb-d5b2bea5a89f",
+      "replayed": null,
+      "version": 1,
+      "counters": [
+        {
+          "hit": 38,
+          "miss": 5,
+          "offline": 0
+        },
+        {
+          "hit": 39,
+          "miss": 5,
+          "offline": 0
+        }
+      ]
+    },
+    "afterDecision": {
+      "acknowledged": 2,
+      "read": {
+        "ms": 66.9,
+        "status": 200,
+        "node": "west",
+        "request": "0d515864-3a25-43b6-8aae-78c5db008e8b",
+        "replayed": null,
+        "version": 2
+      },
+      "counters": [
+        {
+          "hit": 39,
+          "miss": 5,
+          "offline": 0
+        },
+        {
+          "hit": 39,
+          "miss": 6,
+          "offline": 0
+        }
+      ]
+    }
+  },
+  "pinned": [
+    {
+      "ms": 37.1,
+      "status": 200,
+      "node": "east",
+      "request": "e6e19ec7-f3a7-47cd-81a4-5daac1b8f970",
+      "replayed": null,
+      "version": 1
+    },
+    {
+      "ms": 47,
+      "status": 200,
+      "node": "west",
+      "request": "ac105e61-cbd0-44e5-b50e-62785991bacf",
+      "replayed": null,
+      "version": 2
+    },
+    {
+      "ms": 29.5,
+      "status": 200,
+      "node": "east",
+      "request": "02949fdd-a2e5-4ed6-923d-e6a5bec89df7",
+      "replayed": null,
+      "version": 1
+    },
+    {
+      "ms": 87.4,
+      "status": 200,
+      "node": "west",
+      "request": "e9590caf-18b1-45d1-820a-204c3b8e8a03",
+      "replayed": null,
+      "version": 2
+    },
+    {
+      "ms": 30.5,
+      "status": 200,
+      "node": "east",
+      "request": "0b28ffe7-b063-42c3-a50a-951c5716f688",
+      "replayed": null,
+      "version": 1
+    },
+    {
+      "ms": 19.4,
+      "status": 200,
+      "node": "west",
+      "request": "d06cbeee-55c9-4a7a-8a3f-3bc8997c4c7d",
+      "replayed": null,
+      "version": 2
+    },
+    {
+      "ms": 24,
+      "status": 200,
+      "node": "east",
+      "request": "e5d36e9f-6857-4622-a33e-9602eaef4769",
+      "replayed": null,
+      "version": 1
+    },
+    {
+      "ms": 19.7,
+      "status": 200,
+      "node": "west",
+      "request": "14153247-de19-4051-9d49-529ef6ccebfc",
+      "replayed": null,
+      "version": 2
+    },
+    {
+      "ms": 27.1,
+      "status": 200,
+      "node": "east",
+      "request": "afc4be05-1b80-44f2-a753-391905b2bfe2",
+      "replayed": null,
+      "version": 1
+    },
+    {
+      "ms": 20.3,
+      "status": 200,
+      "node": "west",
+      "request": "43277fdb-8400-4d45-b4ef-9cf591069dca",
+      "replayed": null,
+      "version": 2
+    },
+    {
+      "ms": 19.3,
+      "status": 200,
+      "node": "east",
+      "request": "890ce356-3a10-4195-acbc-5ebbcfc453a8",
+      "replayed": null,
+      "version": 1
+    },
+    {
+      "ms": 25.9,
+      "status": 200,
+      "node": "west",
+      "request": "c27df840-660e-4184-a94e-e585ada345f6",
+      "replayed": null,
+      "version": 2
+    }
+  ],
+  "repeatedQueue": {
+    "first": {
+      "ms": 414.4,
+      "status": 201,
+      "node": "east",
+      "request": "11a867d1-82ac-45f0-b155-ca1503103a31",
+      "replayed": "false",
+      "version": 2
+    },
+    "again": {
+      "ms": 40.1,
+      "status": 201,
+      "node": "east",
+      "request": "a1edbfc5-dcd0-4c56-8830-f772eb275270",
+      "replayed": "true",
+      "version": 2
+    },
+    "sameAnswer": true
+  },
+  "denied": [
+    {
+      "ms": 50.4,
+      "status": 403,
+      "node": "west",
+      "request": "9c6e7e8c-e297-4d13-a966-30f67260513a",
+      "replayed": null,
+      "code": "forbidden"
+    },
+    {
+      "ms": 23.1,
+      "status": 403,
+      "node": "east",
+      "request": "717562ca-90eb-4041-a022-76f38c5ec653",
+      "replayed": null,
+      "code": "forbidden"
+    }
+  ],
+  "tracedDecision": {
+    "request": "11a867d1-82ac-45f0-b155-ca1503103a31",
+    "node": "east",
+    "journal": [
+      {
+        "version": 2,
+        "key": "9406bbb7-03c9-4bfe-bcaf-e505d11e7866",
+        "requestId": "11a867d1-82ac-45f0-b155-ca1503103a31"
+      }
+    ],
+    "logLine": "{\"at\":\"2027-01-01T04:37:38.054Z\",\"request\":\"11a867d1-82ac-45f0-b155-ca1503103a31\",\"node\":\"east\",\"actor\":\"director\",\"method\":\"POST\",\"path\":\"/api/show/service-myci4i4u\",\"status\":201,\"ms\":251,\"show\":\"service-myci4i4u\",\"key\":\"9406bbb7-03c9-4bfe-bcaf-e505d11e7866\",\"action\":\"queue\",\"version\":2,\"replayed\":false}"
+  },
+  "redisLost": {
+    "decision": {
+      "ms": 33,
+      "status": 201,
+      "node": "east",
+      "request": "1c8143f8-8003-42a2-bacf-9762d602a8fe",
+      "replayed": "false",
+      "version": 3
+    },
+    "read": {
+      "ms": 36.8,
+      "status": 200,
+      "node": "west",
+      "request": "0b9f18fc-4a5b-4e8d-b0af-90ede0945f4c",
+      "replayed": null,
+      "version": 3
+    },
+    "readsWithRedis": {
+      "p50": 26.4,
+      "p95": 38.9
+    },
+    "readsWithoutRedis": {
+      "p50": 15.8,
+      "p95": 23.4
+    },
+    "offlineReads": 41,
+    "databaseLoad": "each live read keeps its indexed show lookup and now also recalculates the view; a pinned read adds one journal lookup"
+  }
+}

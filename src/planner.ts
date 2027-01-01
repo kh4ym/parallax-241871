@@ -1,6 +1,17 @@
 import {
-  Score, Model, Position, beatLoss, distance, pixelsOf, identity, geometryProblem,
-  placements, examine, moversOf, same, label,
+  Score,
+  Model,
+  Position,
+  beatLoss,
+  distance,
+  pixelsOf,
+  identity,
+  geometryProblem,
+  placements,
+  examine,
+  moversOf,
+  same,
+  label,
 } from "./stage";
 
 /** Energy and loss packed so that numeric order is the required pair order. */
@@ -8,8 +19,14 @@ const UNIT = 1e6;
 export const pair = (v: number): [number, number] | null =>
   Number.isFinite(v) ? [Math.floor(v / UNIT), v % UNIT] : null;
 export type Node = { tick: number; cells: number[]; fault: boolean };
-export const keyOf = (s: Node) => `${s.tick}|${s.cells.join(",")}|${s.fault ? 1 : 0}`;
-type Option = { code: number; cells: number[]; movers: number[]; energy: number };
+export const keyOf = (s: Node) =>
+  `${s.tick}|${s.cells.join(",")}|${s.fault ? 1 : 0}`;
+type Option = {
+  code: number;
+  cells: number[];
+  movers: number[];
+  energy: number;
+};
 
 /**
  * Exact minimax over (beat, labelled pose, stall already used). The previous
@@ -30,7 +47,10 @@ export class Planner {
   elapsedMs = 0;
   readonly scoreId: string;
   readonly modelId: string;
-  constructor(readonly score: Score, readonly model: Model) {
+  constructor(
+    readonly score: Score,
+    readonly model: Model,
+  ) {
     this.H = score.haze.length;
     this.n = score.home.length;
     this.pow = [1, 18, 324, 5832, 104976];
@@ -40,10 +60,15 @@ export class Planner {
         (d) => !score.blocked.includes(d) && distance(c, d) <= 1,
       ),
     );
-    this.bits = Array.from({ length: 18 }, (_, c) => pixelsOf(c).map((p) => 1 << p));
+    this.bits = Array.from({ length: 18 }, (_, c) =>
+      pixelsOf(c).map((p) => 1 << p),
+    );
     this.seal = score.seal.reduce((a, p) => a | (1 << p), 0);
     for (const c of score.cues)
-      this.cue.set(c.tick, c.masks.map((m) => m.reduce((a, p) => a | (1 << p), 0)));
+      this.cue.set(
+        c.tick,
+        c.masks.map((m) => m.reduce((a, p) => a | (1 << p), 0)),
+      );
     this.scoreId = identity(score);
     this.modelId = identity(model);
   }
@@ -76,7 +101,10 @@ export class Planner {
           code: this.code(a),
           cells: a,
           movers,
-          energy: movers.reduce((n, m) => n + (Math.abs(a[m] - cells[m]) === 9 ? 2 : 1), 0),
+          energy: movers.reduce(
+            (n, m) => n + (Math.abs(a[m] - cells[m]) === 9 ? 2 : 1),
+            0,
+          ),
         });
         return;
       }
@@ -105,8 +133,10 @@ export class Planner {
   /** Immediate violation of a realised frame, or null. */
   violation(tick: number, from: number[], to: number[]): string | null {
     for (let i = 0; i < to.length; i++)
-      for (let j = i + 1; j < to.length; j++) if (to[i] === to[j]) return "collision";
-    if (((this.mask(from, 3) | this.mask(to, 3)) & this.seal) === this.seal) return "breach";
+      for (let j = i + 1; j < to.length; j++)
+        if (to[i] === to[j]) return "collision";
+    if (((this.mask(from, 3) | this.mask(to, 3)) & this.seal) === this.seal)
+      return "breach";
     const cue = this.cue.get(tick);
     if (cue && cue.some((m, k) => m !== this.mask(to, k))) return "cue";
     if (tick === this.H && !same(to, this.score.home)) return "home";
@@ -138,13 +168,20 @@ export class Planner {
   worth(s: Node, o: Option) {
     const t = s.tick + 1;
     const all = this.outcomes(s, o);
-    for (const r of all) if (this.violation(t, s.cells, r.cells)) return Infinity;
+    for (const r of all)
+      if (this.violation(t, s.cells, r.cells)) return Infinity;
     let worst = 0;
     for (const r of all) {
       const tail = this.value({ tick: t, cells: r.cells, fault: r.fault });
       if (tail === Infinity) return Infinity;
       const v =
-        tail + this.immediate(t, r.cells, o.movers.length - Number(r.stall >= 0), o.energy);
+        tail +
+        this.immediate(
+          t,
+          r.cells,
+          o.movers.length - Number(r.stall >= 0),
+          o.energy,
+        );
       if (v > worst) worst = v;
     }
     return worst;
@@ -155,7 +192,8 @@ export class Planner {
     let best = Infinity;
     if (s.tick === this.H) best = same(s.cells, this.score.home) ? 0 : Infinity;
     else if (!this.late(s.tick, s.cells))
-      for (const o of this.targets(s.cells)) best = Math.min(best, this.worth(s, o));
+      for (const o of this.targets(s.cells))
+        best = Math.min(best, this.worth(s, o));
     this.states++;
     this.memo[slot] = best;
     return best;
@@ -179,7 +217,8 @@ export class Planner {
     return this.targets(s.cells).find((o) => this.worth(s, o) === v)!;
   }
   admissible(s: Node, target: number[]) {
-    if (s.tick >= this.H || geometryProblem(this.score, s.cells, target)) return false;
+    if (s.tick >= this.H || geometryProblem(this.score, s.cells, target))
+      return false;
     const o = this.targets(s.cells).find((x) => same(x.cells, target));
     return !!o && this.worth(s, o) < Infinity;
   }
@@ -205,7 +244,12 @@ export class Planner {
         ? this.outcomes(s, pick).map((r) => {
             const t = s.tick + 1;
             const next = { tick: t, cells: r.cells, fault: r.fault };
-            const now = this.immediate(t, r.cells, pick.movers.length - Number(r.stall >= 0), pick.energy);
+            const now = this.immediate(
+              t,
+              r.cells,
+              pick.movers.length - Number(r.stall >= 0),
+              pick.energy,
+            );
             return {
               stall: r.stall,
               label: r.stall < 0 ? "Full execution" : "Stall " + label(r.stall),
@@ -232,10 +276,20 @@ export class Planner {
       if (!o) return null;
       const stall = pick(at, o);
       const r = this.outcomes(at, o).find((x) => x.stall === stall)!;
-      const now = this.immediate(at.tick + 1, r.cells, o.movers.length - Number(stall >= 0), o.energy);
+      const now = this.immediate(
+        at.tick + 1,
+        r.cells,
+        o.movers.length - Number(stall >= 0),
+        o.energy,
+      );
       total += now;
       beats.push({
-        key: keyOf(at), tick: at.tick + 1, target: o.cells, stall, cells: r.cells, cost: pair(now),
+        key: keyOf(at),
+        tick: at.tick + 1,
+        target: o.cells,
+        stall,
+        cells: r.cells,
+        cost: pair(now),
       });
       at = { tick: at.tick + 1, cells: r.cells, fault: r.fault };
     }
@@ -247,8 +301,12 @@ export class Planner {
         top = -1;
       for (const r of this.outcomes(at, o)) {
         const v =
-          this.immediate(at.tick + 1, r.cells, o.movers.length - Number(r.stall >= 0), o.energy) +
-          this.value({ tick: at.tick + 1, cells: r.cells, fault: r.fault });
+          this.immediate(
+            at.tick + 1,
+            r.cells,
+            o.movers.length - Number(r.stall >= 0),
+            o.energy,
+          ) + this.value({ tick: at.tick + 1, cells: r.cells, fault: r.fault });
         if (v > top) {
           top = v;
           best = r.stall;
@@ -298,7 +356,10 @@ export class Planner {
               if (v) return { target: o.cells, outcome: r.stall, violation: v };
             }
             const losing = all
-              .map((r) => ({ stall: r.stall, node: { tick: t, cells: r.cells, fault: r.fault } }))
+              .map((r) => ({
+                stall: r.stall,
+                node: { tick: t, cells: r.cells, fault: r.fault },
+              }))
               .filter((r) => this.value(r.node) === Infinity);
             const r = losing.find((r) => seen.has(keyOf(r.node))) ?? losing[0];
             const k = keyOf(r.node);
@@ -357,7 +418,12 @@ export class Planner {
 }
 
 /** Comparison director: nearest placement at the next cue, full execution only. */
-export function greedyTarget(score: Score, model: Model, planner: Planner, s: Position) {
+export function greedyTarget(
+  score: Score,
+  model: Model,
+  planner: Planner,
+  s: Position,
+) {
   const cue = score.cues.find((c) => c.tick > s.tick);
   const goals = cue ? placements(score, cue.masks).assignments : [score.home];
   let best: { target: number[]; distance: number } | null = null;
@@ -372,7 +438,12 @@ export function greedyTarget(score: Score, model: Model, planner: Planner, s: Po
   return best;
 }
 const opening = (score: Score): Position => ({
-  cells: score.home, tick: 0, energy: 0, loss: 0, fault: false, previous: null,
+  cells: score.home,
+  tick: 0,
+  energy: 0,
+  loss: 0,
+  fault: false,
+  previous: null,
 });
 type Trace = {
   stall: { beat: number; label: string } | null;
@@ -384,26 +455,40 @@ type Trace = {
 };
 /** Every outcome trace (none, or one stall anywhere) for a target rule. */
 export function allTraces(
-  score: Score, model: Model, rule: (s: Position) => number[] | null,
+  score: Score,
+  model: Model,
+  rule: (s: Position) => number[] | null,
 ): Trace[] {
   const out: Trace[] = [];
   const visit = (s: Position, stall: Trace["stall"], beats: Trace["beats"]) => {
     const end = (x: Partial<Trace>) =>
-      out.push({ stall, beats, total: [s.energy, s.loss], completed: false, ...x });
+      out.push({
+        stall,
+        beats,
+        total: [s.energy, s.loss],
+        completed: false,
+        ...x,
+      });
     if (s.tick === score.haze.length) return end({ completed: true });
     const target = rule(s);
-    if (!target) return end({ stoppedAt: s.tick + 1, reason: "No legal target remains" });
+    if (!target)
+      return end({ stoppedAt: s.tick + 1, reason: "No legal target remains" });
     for (const o of [-1, ...(s.fault ? [] : moversOf(s.cells, target))]) {
       const r = examine(score, model, s, target, o);
       const mark = o < 0 ? stall : { beat: s.tick + 1, label: label(o) };
       if (!r.ok || !r.frame)
         out.push({
-          stall: mark, beats, total: [s.energy, s.loss], completed: false,
-          stoppedAt: s.tick + 1, reason: r.reason,
+          stall: mark,
+          beats,
+          total: [s.energy, s.loss],
+          completed: false,
+          stoppedAt: s.tick + 1,
+          reason: r.reason,
         });
       else
         visit(r.frame, mark, [
-          ...beats, { tick: s.tick + 1, target, outcome: o, cells: r.frame.cells },
+          ...beats,
+          { tick: s.tick + 1, target, outcome: o, cells: r.frame.cells },
         ]);
     }
   };
@@ -413,9 +498,15 @@ export function allTraces(
 export function compare(planner: Planner) {
   const { score, model } = planner;
   const root = planner.recommend(planner.root());
-  const greedy = allTraces(score, model, (s) => greedyTarget(score, model, planner, s)?.target ?? null);
+  const greedy = allTraces(
+    score,
+    model,
+    (s) => greedyTarget(score, model, planner, s)?.target ?? null,
+  );
   const fixedTargets = root.uninterrupted?.beats.map((b) => b.target) ?? null;
-  const fixed = fixedTargets ? allTraces(score, model, (s) => fixedTargets[s.tick]) : [];
+  const fixed = fixedTargets
+    ? allTraces(score, model, (s) => fixedTargets[s.tick])
+    : [];
   const adaptive = root.feasible
     ? allTraces(score, model, (s) => planner.choose(s)?.cells ?? null)
     : [];
@@ -424,12 +515,19 @@ export function compare(planner: Planner) {
     for (const b of t.beats) {
       const d = differ as { beat: number } | null;
       if (!same(b.target, fixedTargets![b.tick - 1]) && (!d || b.tick < d.beat))
-        differ = { beat: b.tick, after: t.stall, fixed: fixedTargets![b.tick - 1], adaptive: b.target };
+        differ = {
+          beat: b.tick,
+          after: t.stall,
+          fixed: fixedTargets![b.tick - 1],
+          adaptive: b.target,
+        };
     }
   const brief = (ts: Trace[]) => ({
     traces: ts.length,
     completed: ts.filter((t) => t.completed).length,
-    failures: ts.filter((t) => !t.completed).map((t) => ({ stall: t.stall, beat: t.stoppedAt, reason: t.reason })),
+    failures: ts
+      .filter((t) => !t.completed)
+      .map((t) => ({ stall: t.stall, beat: t.stoppedAt, reason: t.reason })),
     uninterrupted: ts.find((t) => !t.stall) ?? null,
   });
   return {

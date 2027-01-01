@@ -3,8 +3,13 @@ dist
 public
 *.sqlite*
 .env
+.env.*
 .git
 coverage
 *.log
-
 exports/
+evidence
+test-results
+*.zip
+*.pdf
+.baseline

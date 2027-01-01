@@ -1,4 +1,8 @@
-import { Injectable, OnModuleDestroy, ServiceUnavailableException } from "@nestjs/common";
+import {
+  Injectable,
+  OnModuleDestroy,
+  ServiceUnavailableException,
+} from "@nestjs/common";
 import { Worker } from "node:worker_threads";
 import { join } from "node:path";
 import type { Model, Score } from "./stage";
@@ -7,7 +11,10 @@ import type { Op } from "./worker";
 class Lane {
   private worker?: Worker;
   private next = 0;
-  private waiting = new Map<number, { ok: (v: never) => void; no: (e: Error) => void; timer: NodeJS.Timeout }>();
+  private waiting = new Map<
+    number,
+    { ok: (v: never) => void; no: (e: Error) => void; timer: NodeJS.Timeout }
+  >();
   constructor(private readonly limitMs: number) {}
   private start() {
     const w = new Worker(join(__dirname, "worker.js"));
@@ -37,7 +44,10 @@ class Lane {
     const id = ++this.next;
     return new Promise<T>((ok, no) => {
       const timer = setTimeout(
-        () => this.reset(`The calculation exceeded ${this.limitMs / 1000} s and was abandoned`),
+        () =>
+          this.reset(
+            `The calculation exceeded ${this.limitMs / 1000} s and was abandoned`,
+          ),
         this.limitMs,
       );
       this.waiting.set(id, { ok: ok as never, no, timer });

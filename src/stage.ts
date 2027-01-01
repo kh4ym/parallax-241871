@@ -96,7 +96,14 @@ export function validateScore(input: unknown): string[] {
     if (!allowed.includes(k)) out.push(k + " is not a score field");
   if (typeof s.title !== "string" || !s.title.trim() || s.title.length > 120)
     out.push("title must be 1 to 120 characters");
-  const list = (v: unknown, name: string, lo: number, hi: number, max: number, distinct = true) => {
+  const list = (
+    v: unknown,
+    name: string,
+    lo: number,
+    hi: number,
+    max: number,
+    distinct = true,
+  ) => {
     if (!Array.isArray(v)) {
       out.push(name + " must be an array");
       return false;
@@ -123,8 +130,13 @@ export function validateScore(input: unknown): string[] {
     const at = `cues[${i}]`;
     if (!c || typeof c !== "object") return out.push(at + " must be an object");
     for (const k of Object.keys(c))
-      if (k !== "tick" && k !== "masks") out.push(`${at}.${k} is not a cue field`);
-    if (!Number.isInteger(c.tick) || c.tick < 1 || c.tick > (s.haze?.length ?? 8))
+      if (k !== "tick" && k !== "masks")
+        out.push(`${at}.${k} is not a cue field`);
+    if (
+      !Number.isInteger(c.tick) ||
+      c.tick < 1 ||
+      c.tick > (s.haze?.length ?? 8)
+    )
       out.push(at + ".tick must be a beat of the show");
     else if (c.tick <= last) out.push(at + ".tick must increase");
     last = Math.max(last, c.tick || 0);
@@ -137,7 +149,11 @@ export function validateScore(input: unknown): string[] {
   return out;
 }
 
-export function featuresOf(s: { contrast: number; focus: number; haze: number }) {
+export function featuresOf(s: {
+  contrast: number;
+  focus: number;
+  haze: number;
+}) {
   return [1, s.contrast / 100, s.focus / 100, s.haze / 25];
 }
 export function probability(
@@ -156,7 +172,12 @@ export function probability(
   return 1 / (1 + Math.exp(-z));
 }
 /** Integer loss, halves rounded upward. */
-export const beatLoss = (model: Model, marks: number, moved: number, haze: number) =>
+export const beatLoss = (
+  model: Model,
+  marks: number,
+  moved: number,
+  haze: number,
+) =>
   Math.floor(
     1000 *
       (1 -
@@ -175,12 +196,21 @@ export const moversOf = (from: number[], to: number[]) =>
 export const label = (i: number) => String.fromCharCode(65 + i);
 
 /** Target geometry plus simultaneous motion under full execution. */
-export function geometryProblem(score: Score, from: number[], target: number[]) {
+export function geometryProblem(
+  score: Score,
+  from: number[],
+  target: number[],
+) {
   if (!Array.isArray(target) || target.length !== from.length)
     return { code: "shape", reason: "Give one cell for every cube" };
-  const outside = target.findIndex((c) => !Number.isInteger(c) || c < 0 || c > 17);
+  const outside = target.findIndex(
+    (c) => !Number.isInteger(c) || c < 0 || c > 17,
+  );
   if (outside >= 0)
-    return { code: "outside", reason: `Cube ${label(outside)} would leave the lattice` };
+    return {
+      code: "outside",
+      reason: `Cube ${label(outside)} would leave the lattice`,
+    };
   const onBlocked = target.findIndex((c) => score.blocked.includes(c));
   if (onBlocked >= 0)
     return { code: "blocked", reason: `Cell ${target[onBlocked]} is blocked` };
@@ -200,12 +230,21 @@ export function geometryProblem(score: Score, from: number[], target: number[]) 
   for (const i of moving)
     for (const j of moving)
       if (i < j && target[i] === from[j] && target[j] === from[i])
-        return { code: "exchange", reason: `${label(i)} and ${label(j)} would meet` };
+        return {
+          code: "exchange",
+          reason: `${label(i)} and ${label(j)} would meet`,
+        };
   return null;
 }
 
 /** Full account of one target and one outcome. Never mutates its input. */
-export function examine(score: Score, model: Model, s: Position, target: number[], stall = -1) {
+export function examine(
+  score: Score,
+  model: Model,
+  s: Position,
+  target: number[],
+  stall = -1,
+) {
   const refuse = (code: string, reason: string) => ({
     ok: false as const,
     code,
@@ -215,12 +254,17 @@ export function examine(score: Score, model: Model, s: Position, target: number[
     moving: [] as string[],
     frame: null,
   });
-  if (s.tick >= score.haze.length) return refuse("closed", "The last beat has been played");
+  if (s.tick >= score.haze.length)
+    return refuse("closed", "The last beat has been played");
   const problem = geometryProblem(score, s.cells, target);
   if (problem) return refuse(problem.code, problem.reason);
   const moving = moversOf(s.cells, target);
   if (stall !== -1) {
-    if (s.fault) return refuse("stall-used", "The single permitted stall was already used");
+    if (s.fault)
+      return refuse(
+        "stall-used",
+        "The single permitted stall was already used",
+      );
     if (!moving.includes(stall))
       return refuse("stall-idle", "Only a cube instructed to move can stall");
   }
@@ -288,7 +332,9 @@ export function placements(score: Score, masks: number[][]) {
   const n = score.home.length;
   const fits = Array.from({ length: 18 }, (_, c) => c).filter((c) => {
     const p = pixelsOf(c);
-    return !score.blocked.includes(c) && masks.every((m, k) => m.includes(p[k]));
+    return (
+      !score.blocked.includes(c) && masks.every((m, k) => m.includes(p[k]))
+    );
   });
   const visit = (start: number, a: number[]) => {
     if (a.length === n) {

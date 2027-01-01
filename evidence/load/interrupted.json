@@ -1,0 +1,73 @@
+{
+  "run": "interrupted-myci78b2",
+  "seed": 20270101,
+  "paceMs": 600,
+  "startedAt": "2027-01-01T04:39:33.388Z",
+  "base": "http://127.0.0.1:18080",
+  "hardware": {
+    "cpu": "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz",
+    "logicalCpus": 16,
+    "memoryGb": 8,
+    "os": "10.0.26200"
+  },
+  "operations": 1000,
+  "retries": 0,
+  "mix": {
+    "decision": 200,
+    "read": 603,
+    "history": 120,
+    "events": 37,
+    "conflict": 40
+  },
+  "seconds": 36.75,
+  "throughput": 27.2,
+  "liveReads": {
+    "count": 603,
+    "p50": 6.4,
+    "p95": 12.5,
+    "max": 1006.3
+  },
+  "history": {
+    "count": 120,
+    "p50": 6.9,
+    "p95": 12.1,
+    "max": 29.5
+  },
+  "decisions": {
+    "count": 200,
+    "p50": 14.3,
+    "p95": 49.3,
+    "max": 441.2
+  },
+  "staleReads": 0,
+  "timeouts": 0,
+  "unexpectedFailures": 0,
+  "unexpectedShare": 0,
+  "failures": [],
+  "deliberateConflicts": {
+    "sent": 40,
+    "refused409": 40
+  },
+  "byNode": {
+    "west": 111,
+    "east": 889
+  },
+  "outage": {
+    "victim": "west",
+    "stopAt": 8471,
+    "stoppedAt": 12839,
+    "restoredAt": 37644,
+    "lostForMs": 29173
+  },
+  "nodesAfterwards": {
+    "west": 10,
+    "east": 10
+  },
+  "reconciliation": {
+    "acknowledged": 200,
+    "journalled": 200,
+    "missing": [],
+    "unexplained": [],
+    "unacknowledgedAttempts": []
+  }
+}

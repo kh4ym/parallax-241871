@@ -1,352 +1,247 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Provider, useSelector, useDispatch } from "react-redux";
-import { configureStore, createSlice } from "@reduxjs/toolkit";
-import "bootstrap/dist/css/bootstrap.min.css";
+import { Provider, useDispatch, useSelector } from "react-redux";
+import {
+  BrowserRouter,
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import "./style.css";
-const desk = createSlice({
-  name: "stage",
-  initialState: { show: null, events: [], score: null },
-  reducers: { load: (s, a) => ({ ...s, ...a.payload }) },
-});
-const store = configureStore({ reducer: desk.reducer });
-const letters = ["A", "B", "C", "D"];
-function Grid({
-  name,
-  pixels,
-  width = 3,
-  height = 2,
-  ghost = [],
-  offset = 0,
-  cells,
-}) {
+import { notify, refresh, signIn, signOut, signedOut, store } from "./store";
+import Stage from "./views/Stage";
+import Policy from "./views/Policy";
+import Editor from "./views/Editor";
+import Journal from "./views/Journal";
+import Caretaker from "./views/Caretaker";
+
+function SignIn() {
+  const dispatch = useDispatch();
+  const expired = useSelector((s) => s.session.expired);
+  const [form, set] = useState({ name: "director", password: "" });
+  const [state, setState] = useState({});
   return (
-    <article>
-      <h3>{name}</h3>
-      <div
-        className="pixels"
-        style={{ gridTemplateColumns: "repeat(" + width + ",1fr)" }}
+    <main className="login">
+      <p className="brand">Parallax</p>
+      <h1>Sign in to a desk</h1>
+      {expired && (
+        <p role="alert" className="note bad">
+          Your session has ended. Sign in to return to the same show.
+        </p>
+      )}
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setState({ busy: true });
+          const r = await dispatch(signIn(form));
+          if (r.error) setState({ error: r.payload.message });
+        }}
       >
-        {Array.from({ length: width * height }, (_, i) => {
-          const p = i + offset,
-            hit = pixels.includes(p);
-          return (
-            <span
-              key={i}
-              className={
-                (hit ? "occupied " : "") + (ghost.includes(p) ? "guide" : "")
-              }
-              title={"Pixel " + p}
-            >
-              {hit && cells ? letters[cells.indexOf(p)] : p}
-            </span>
-          );
-        })}
-      </div>
-    </article>
-  );
-}
-function Studio() {
-  const dispatch = useDispatch(),
-    { show: s, events, score } = useSelector((x) => x);
-  const [role, R] = useState("director"),
-    [pass, P] = useState(""),
-    [id, I] = useState("night"),
-    [token, T] = useState(""),
-    [error, E] = useState(""),
-    [at, A] = useState(""),
-    [target, D] = useState(""),
-    [preview, V] = useState(null),
-    [plan, F] = useState(null),
-    [busy, B] = useState(false);
-  const path = "api/show/" + id,
-    query = at === "" ? "" : "?at=" + at;
-  async function api(url, body) {
-    const res = await fetch("/" + url, {
-      method: body ? "POST" : "GET",
-      headers: {
-        Authorization: "Bearer " + token,
-        "Content-Type": "application/json",
-      },
-      body: body && JSON.stringify(body),
-    });
-    const data = await res.json();
-    if (!res.ok) throw Error(data.message || res.status);
-    return data;
-  }
-  async function run(fn) {
-    B(true);
-    E("");
-    try {
-      await fn();
-    } catch (e) {
-      E(e.message);
-    } finally {
-      B(false);
-    }
-  }
-  async function refresh() {
-    const [show, events, score] = await Promise.all([
-      api(path + query),
-      api(path + "/events"),
-      api("api/score"),
-    ]);
-    dispatch(desk.actions.load({ show, events, score }));
-  }
-  useEffect(() => {
-    if (!token) return;
-    run(refresh);
-    const t = setInterval(() => refresh().catch((e) => E(e.message)), 5000);
-    return () => clearInterval(t);
-  }, [token, at]);
-  const move = () => target.trim().split(/[ ,]+/).map(Number);
-  const commit = (action, extra = {}) =>
-    run(async () => {
-      await api(path, {
-        action,
-        key: crypto.randomUUID(),
-        version: s.version,
-        ...extra,
-      });
-      V(null);
-      F(null);
-      await refresh();
-    });
-  if (!token)
-    return (
-      <main className="login">
-        <div className="brand">PARALLAX / 04</div>
-        <h1>Shadow studio</h1>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            run(async () => {
-              T((await api("login", { name: role, password: pass })).token);
-              P("");
-            });
-          }}
-        >
-          <label>
-            Desk
-            <select value={role} onChange={(e) => R(e.target.value)}>
-              {["director", "operator", "critic"].map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Access phrase
-            <input
-              type="password"
-              value={pass}
-              onChange={(e) => P(e.target.value)}
-              required
-            />
-          </label>
-          <label>
-            Show
-            <input
-              required
-              pattern="[a-z0-9-]{1,40}"
-              value={id}
-              onChange={(e) => I(e.target.value)}
-            />
-          </label>
-          <button>Enter studio</button>
-        </form>
-        <p role="alert">{error}</p>
-      </main>
-    );
-  if (!s) return <main>{error || "Opening stage…"}</main>;
-  return (
-    <main>
-      <header>
-        <b className="brand">PARALLAX / {id}</b>
-        <span>
-          {role} <button onClick={() => location.reload()}>Exit</button>
-        </span>
-      </header>
-      <h1>{score.title}</h1>
-      <div className="rail">
-        <strong>
-          {s.phase} · v{s.version}
-        </strong>
-        <span>
-          Beat {s.tick} / {score.haze.length}
-        </span>
-        <span>Energy {s.energy}</span>
-        <span>Loss {s.loss}</span>
-        <span>Stall {s.fault ? "used" : "available"}</span>
-      </div>
-      <p role="alert">{error}</p>
-      <div className="views">
-        {s.masks.map((m, i) => (
-          <Grid
-            key={i}
-            name={["East", "West", "Roof", "Fourth wall"][i]}
-            pixels={m}
-            width={i === 3 ? 5 : 3}
-            height={i === 2 ? 3 : 2}
-            ghost={i === 3 ? score.seal : s.next?.masks[i]}
-          />
-        ))}
-      </div>
-      <p>
-        Filled cells cast shadows. Outlines mark{" "}
-        {s.next ? "cue " + s.next.tick + " and " : ""}the seal on the fourth
-        wall.
-      </p>
-      <div className="views">
-        {[0, 1].map((z) => (
-          <Grid
-            key={z}
-            name={"Level " + z}
-            pixels={s.cells}
-            cells={s.cells}
-            height={3}
-            offset={9 * z}
-            ghost={score.blocked}
-          />
-        ))}
-        <article>
-          <h3>Stage coordinates</h3>
-          {s.cells.map((p, i) => (
-            <p key={i}>
-              {letters[i]} · cell {p} ({p % 3}, {Math.floor(p / 3) % 3},{" "}
-              {Math.floor(p / 9)})
-            </p>
-          ))}
-          <small>Outlined cells on these levels are blocked.</small>
-        </article>
-      </div>
-      <section>
-        <h2>Control desk</h2>
         <label>
-          Version
+          Desk
           <select
-            value={at}
-            onChange={(e) => {
-              A(e.target.value);
-              F(null);
-              V(null);
-            }}
+            value={form.name}
+            onChange={(e) => set({ ...form, name: e.target.value })}
           >
-            <option value="">Live</option>
-            {[0, ...events.map((e) => e.version)].map((n) => (
-              <option key={n} value={n}>
-                {n}
+            {["director", "operator", "critic"].map((x) => (
+              <option key={x} value={x}>
+                {x[0].toUpperCase() + x.slice(1)}
               </option>
             ))}
           </select>
         </label>
-        {at !== "" && <p>Historical frame</p>}
-        <fieldset disabled={busy || at !== ""}>
-          {role === "director" && s.phase === "Dark" && (
-            <button onClick={() => commit("open")}>Open show</button>
-          )}
-          {s.phase === "Live" && s.tick < score.haze.length && (
-            <>
-              <label>
-                Target cells in label order
-                <input
-                  placeholder={s.cells.join(", ")}
-                  value={target}
-                  onChange={(e) => D(e.target.value)}
-                />
-              </label>
-              <button
-                onClick={() =>
-                  run(async () =>
-                    V(await api(path + "/check", { target: move() })),
-                  )
-                }
-              >
-                Preview
-              </button>
-              {role === "director" && (
-                <button onClick={() => commit("queue", { target: move() })}>
-                  Queue frame
-                </button>
-              )}
-              <button
-                onClick={() => run(async () => F(await api(path + "/plan")))}
-              >
-                Calculate route
-              </button>
-            </>
-          )}
-          {s.phase === "Pending" && (
-            <>
-              <p>Queued · {s.pending.join(", ")}</p>
-              {role === "operator" &&
-                [
-                  -1,
-                  ...s.pending
-                    .map((p, i) => i)
-                    .filter((i) => s.pending[i] !== s.cells[i] && !s.fault),
-                ].map((i) => (
-                  <button
-                    key={i}
-                    onClick={() => commit("record", { stall: i })}
-                  >
-                    {i < 0 ? "All moved" : "Stall " + letters[i]}
-                  </button>
-                ))}
-            </>
-          )}
-          {role === "director" &&
-            s.phase === "Live" &&
-            s.tick === score.haze.length && (
-              <button onClick={() => commit("submit")}>Submit</button>
-            )}
-          {role === "critic" && s.phase === "Review" && (
-            <button onClick={() => commit("publish")}>Publish</button>
-          )}
-        </fieldset>
-        {preview && (
-          <p>
-            {preview.frame
-              ? "Cells " +
-                preview.frame.cells.join(", ") +
-                " · energy " +
-                preview.frame.energy
-              : "Unavailable"}
-          </p>
-        )}
-        {plan && (
-          <div>
-            <p>{plan.states} states explored</p>
-            {plan.plan?.path.map((a, i) => (
-              <button key={i} onClick={() => D(a.join(","))}>
-                {a.join(" · ")}
-              </button>
-            )) || "No route"}
-          </div>
-        )}
-      </section>
-      <section>
-        <h2>Performance record</h2>
-        <a
-          download={id + ".json"}
-          href={
-            "data:application/json;charset=utf-8," +
-            encodeURIComponent(JSON.stringify(events))
-          }
-        >
-          Export journal
-        </a>
-        {events.map((e) => (
-          <div className="entry" key={e.version}>
-            <button onClick={() => A(String(e.version))}>v{e.version}</button>{" "}
-            {e.actor} / {e.command.action} · {e.snapshot.cells.join(", ")}
-          </div>
-        ))}
-      </section>
+        <label>
+          Password
+          <input
+            type="password"
+            autoComplete="current-password"
+            required
+            minLength={8}
+            value={form.password}
+            onChange={(e) => set({ ...form, password: e.target.value })}
+          />
+        </label>
+        <button className="primary" disabled={state.busy}>
+          {state.busy ? "Signing in…" : "Sign in"}
+        </button>
+      </form>
+      {state.error && (
+        <p role="alert" className="note bad">
+          {state.error}
+        </p>
+      )}
     </main>
   );
 }
+function Console() {
+  const { id, page } = useParams();
+  const [params, setParams] = useSearchParams();
+  const raw = params.get("at");
+  const at = raw !== null && /^\d+$/.test(raw) ? Number(raw) : null;
+  const dispatch = useDispatch(),
+    navigate = useNavigate();
+  const user = useSelector((s) => s.session.user);
+  const { online, notice, node } = useSelector((s) => s.net);
+  const show = useSelector((s) => s.show);
+  const [other, setOther] = useState(id);
+  const valid = /^[a-z0-9-]{1,40}$/.test(id);
+  const goTo = useCallback(
+    (v) => setParams(v === null ? {} : { at: String(v) }, { replace: true }),
+    [setParams],
+  );
+  useEffect(() => {
+    if (!valid) return;
+    const pull = () => dispatch(refresh({ id, at }));
+    pull();
+    const t = setInterval(pull, 1500);
+    window.addEventListener("online", pull);
+    return () => {
+      clearInterval(t);
+      window.removeEventListener("online", pull);
+    };
+  }, [id, at, valid]);
+  useEffect(() => {
+    setOther(id);
+    dispatch(notify(null));
+  }, [id]);
+  useEffect(() => {
+    const left = Date.parse(user.expiresAt) - Date.now();
+    const t = setTimeout(
+      () => {
+        sessionStorage.removeItem("parallax");
+        dispatch(signedOut(true));
+      },
+      Math.max(0, left),
+    );
+    return () => clearTimeout(t);
+  }, [user.expiresAt]);
+  const ready = show.id === id && show.view && show.at === at;
+  const tab = (to, label) => (
+    <NavLink to={`/show/${id}/${to}${at === null ? "" : "?at=" + at}`}>
+      {label}
+    </NavLink>
+  );
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header className="top noprint">
+        <span className="brand">Parallax</span>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            navigate(`/show/${other}/stage`);
+          }}
+        >
+          <label>
+            Show{" "}
+            <input
+              value={other}
+              required
+              pattern="[a-z0-9\-]{1,40}"
+              onChange={(e) => setOther(e.target.value)}
+            />
+          </label>
+          <button>Go</button>
+        </form>
+        <nav aria-label="Views">
+          {tab("stage", "Stage")}
+          {tab("score", "Score editor")}
+          {tab("policy", "Policy")}
+          {tab("journal", "Journal")}
+          {tab("caretaker", "Caretaker's studio")}
+        </nav>
+        <span className="who">
+          {user.role}{" "}
+          <button onClick={() => dispatch(signOut())}>Sign out</button>
+        </span>
+      </header>
+      <main id="main">
+        {!online && (
+          <p role="alert" className="note bad" data-testid="offline">
+            Offline: the tower cannot be reached. The last confirmed view is
+            shown and will update when the connection returns.
+          </p>
+        )}
+        {notice && (
+          <p
+            role="status"
+            data-testid="notice"
+            className={"note " + notice.kind}
+          >
+            {
+              { pending: "Pending", accepted: "Accepted", refused: "Refused" }[
+                notice.kind
+              ]
+            }
+            : {notice.text}
+            {notice.requestId && (
+              <small> Request {notice.requestId}</small>
+            )}{" "}
+            <button onClick={() => dispatch(notify(null))}>Dismiss</button>
+          </p>
+        )}
+        {!valid ? (
+          <p role="alert">
+            Show names use 1 to 40 lowercase letters, digits or hyphens.
+          </p>
+        ) : !ready ? (
+          show.error ? (
+            <p role="alert" className="note bad">
+              {show.error}{" "}
+              {at !== null && (
+                <button onClick={() => goTo(null)}>Go to live</button>
+              )}
+            </p>
+          ) : (
+            <p role="status">Opening the stage…</p>
+          )
+        ) : (
+          <>
+            <h1>{show.view.title}</h1>
+            <p className="sub">
+              Show {id}
+              {show.head.parent && (
+                <>
+                  , revised from{" "}
+                  <a href={`/show/${show.head.parent}/stage`}>
+                    {show.head.parent}
+                  </a>
+                </>
+              )}
+              . Served by {node}.
+            </p>
+            {page === "stage" && <Stage id={id} at={at} goTo={goTo} />}
+            {page === "score" && (
+              <Editor id={id} openShow={(n) => navigate(`/show/${n}/stage`)} />
+            )}
+            {page === "policy" && <Policy id={id} />}
+            {page === "journal" && <Journal id={id} at={at} goTo={goTo} />}
+            {page === "caretaker" && <Caretaker />}
+          </>
+        )}
+      </main>
+    </>
+  );
+}
+const App = () =>
+  useSelector((s) => s.session.user) ? (
+    <Routes>
+      <Route path="/show/:id/:page" element={<Console />} />
+      <Route path="*" element={<Navigate to="/show/night/stage" replace />} />
+    </Routes>
+  ) : (
+    <SignIn />
+  );
 createRoot(document.getElementById("root")).render(
   <Provider store={store}>
-    <Studio />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </Provider>,
 );

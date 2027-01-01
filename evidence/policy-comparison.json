@@ -1,0 +1,852 @@
+{
+ "orbit": {
+  "policy": {
+   "guaranteed": [
+    14,
+    2016
+   ],
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 7,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     },
+     {
+      "tick": 8,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     }
+    ],
+    "total": [
+     12,
+     1936
+    ],
+    "completed": true
+   }
+  },
+  "greedy": {
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 7,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     },
+     {
+      "tick": 8,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     }
+    ],
+    "total": [
+     12,
+     1936
+    ],
+    "completed": true
+   }
+  },
+  "fixed": {
+   "targets": [
+    [
+     3,
+     5,
+     16
+    ],
+    [
+     3,
+     5,
+     16
+    ],
+    [
+     12,
+     14,
+     16
+    ],
+    [
+     12,
+     14,
+     16
+    ],
+    [
+     3,
+     5,
+     16
+    ],
+    [
+     3,
+     5,
+     16
+    ],
+    [
+     0,
+     2,
+     16
+    ],
+    [
+     0,
+     2,
+     16
+    ]
+   ],
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 7,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     },
+     {
+      "tick": 8,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     }
+    ],
+    "total": [
+     12,
+     1936
+    ],
+    "completed": true
+   }
+  },
+  "earliestDifference": {
+   "beat": 3,
+   "after": {
+    "beat": 1,
+    "label": "A"
+   },
+   "fixed": [
+    12,
+    14,
+    16
+   ],
+   "adaptive": [
+    12,
+    5,
+    16
+   ]
+  },
+  "note": "The adaptive policy changes its next target at the stated beat after the stated stall."
+ },
+ "hurried": {
+  "policy": {
+   "guaranteed": [
+    16,
+    1945
+   ],
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       2,
+       7,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       2,
+       7,
+       17
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       1,
+       16,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       16,
+       17
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       1,
+       16,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       16,
+       17
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       2,
+       7,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       2,
+       7,
+       17
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       11,
+       7,
+       8
+      ],
+      "outcome": -1,
+      "cells": [
+       11,
+       7,
+       8
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       11,
+       7,
+       8
+      ],
+      "outcome": -1,
+      "cells": [
+       11,
+       7,
+       8
+      ]
+     }
+    ],
+    "total": [
+     14,
+     2009
+    ],
+    "completed": true
+   }
+  },
+  "greedy": {
+   "traces": 9,
+   "completed": 7,
+   "failures": [
+    {
+     "stall": {
+      "beat": 6,
+      "label": "A"
+     },
+     "beat": 6,
+     "reason": "The closing pose is not the labelled opening pose"
+    },
+    {
+     "stall": {
+      "beat": 5,
+      "label": "A"
+     },
+     "beat": 6,
+     "reason": "No legal target remains"
+    }
+   ],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       2,
+       7,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       2,
+       7,
+       17
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       1,
+       16,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       16,
+       17
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       1,
+       16,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       16,
+       17
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       1,
+       7,
+       8
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       8
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       2,
+       7,
+       8
+      ],
+      "outcome": -1,
+      "cells": [
+       2,
+       7,
+       8
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       11,
+       7,
+       8
+      ],
+      "outcome": -1,
+      "cells": [
+       11,
+       7,
+       8
+      ]
+     }
+    ],
+    "total": [
+     14,
+     1945
+    ],
+    "completed": true
+   }
+  },
+  "fixed": {
+   "targets": [
+    [
+     2,
+     7,
+     17
+    ],
+    [
+     1,
+     16,
+     17
+    ],
+    [
+     1,
+     16,
+     17
+    ],
+    [
+     2,
+     7,
+     17
+    ],
+    [
+     11,
+     7,
+     8
+    ],
+    [
+     11,
+     7,
+     8
+    ]
+   ],
+   "traces": 9,
+   "completed": 5,
+   "failures": [
+    {
+     "stall": {
+      "beat": 4,
+      "label": "A"
+     },
+     "beat": 5,
+     "reason": "Cube A must change one coordinate by one unit"
+    },
+    {
+     "stall": {
+      "beat": 4,
+      "label": "B"
+     },
+     "beat": 5,
+     "reason": "At most two cubes may move in one beat"
+    },
+    {
+     "stall": {
+      "beat": 1,
+      "label": "A"
+     },
+     "beat": 2,
+     "reason": "Cube A must change one coordinate by one unit"
+    },
+    {
+     "stall": {
+      "beat": 1,
+      "label": "C"
+     },
+     "beat": 2,
+     "reason": "At most two cubes may move in one beat"
+    }
+   ],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       2,
+       7,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       2,
+       7,
+       17
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       1,
+       16,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       16,
+       17
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       1,
+       16,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       16,
+       17
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       2,
+       7,
+       17
+      ],
+      "outcome": -1,
+      "cells": [
+       2,
+       7,
+       17
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       11,
+       7,
+       8
+      ],
+      "outcome": -1,
+      "cells": [
+       11,
+       7,
+       8
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       11,
+       7,
+       8
+      ],
+      "outcome": -1,
+      "cells": [
+       11,
+       7,
+       8
+      ]
+     }
+    ],
+    "total": [
+     14,
+     2009
+    ],
+    "completed": true
+   }
+  },
+  "earliestDifference": {
+   "beat": 2,
+   "after": {
+    "beat": 1,
+    "label": "A"
+   },
+   "fixed": [
+    1,
+    16,
+    17
+   ],
+   "adaptive": [
+    2,
+    16,
+    17
+   ]
+  },
+  "note": "The adaptive policy changes its next target at the stated beat after the stated stall."
+ }
+}

@@ -33,7 +33,10 @@ export function smallestConcession(score: Score, maxEdits = 84) {
     return v;
   };
   const wanted = score.cues.map((c) =>
-    c.masks.reduce((v, m, k) => m.reduce((a, p) => a | (1 << (p + 6 * k)), v), 0),
+    c.masks.reduce(
+      (v, m, k) => m.reduce((a, p) => a | (1 << (p + 6 * k)), v),
+      0,
+    ),
   );
   const reachable = (cells: number[], t: number) => {
     let sum = 0;
@@ -59,13 +62,19 @@ export function smallestConcession(score: Score, maxEdits = 84) {
     visit([]);
     return best;
   });
-  const before = floor.map((_, i) => floor.slice(0, i).reduce((a, b) => a + b, 0));
+  const before = floor.map((_, i) =>
+    floor.slice(0, i).reduce((a, b) => a + b, 0),
+  );
   const back = (w: Win, t: number): Win => {
     const out: Win = { free: new Map(), used: new Map() };
     for (const v of w.used.values())
       for (const u of tower.targets(v)) {
         const k = u.cells.join();
-        if (!out.used.has(k) && reachable(u.cells, t) && !tower.violation(t + 1, u.cells, v))
+        if (
+          !out.used.has(k) &&
+          reachable(u.cells, t) &&
+          !tower.violation(t + 1, u.cells, v)
+        )
           out.used.set(k, u.cells);
       }
     for (const v of w.free.values())
@@ -93,7 +102,13 @@ export function smallestConcession(score: Score, maxEdits = 84) {
   };
   let nodes = 0;
   let hits: number[][] = [];
-  const dfs = (i: number, w: Win, left: number, chosen: number[], key: string) => {
+  const dfs = (
+    i: number,
+    w: Win,
+    left: number,
+    chosen: number[],
+    key: string,
+  ) => {
     nodes++;
     if (!w.free.size) return;
     if (i < 0) {
@@ -129,7 +144,12 @@ export function smallestConcession(score: Score, maxEdits = 84) {
     elapsedMs: Math.round(performance.now() - started),
   });
   if (tower.openingBreach())
-    return { possible: false as const, reason: "The opening wall already shows the seal; no cue edit can change it", ...info() };
+    return {
+      possible: false as const,
+      reason:
+        "The opening wall already shows the seal; no cue edit can change it",
+      ...info(),
+    };
   const top = retreat(end, H, start, "");
   const base = floor.reduce((a, b) => a + b, 0);
   for (let k = base; k <= maxEdits; k++) {
@@ -142,20 +162,37 @@ export function smallestConcession(score: Score, maxEdits = 84) {
         for (let b = 0; b < 21; b++)
           if (((m ^ wanted[i]) >> b) & 1) {
             const screen = b < 6 ? 0 : b < 12 ? 1 : 2;
-            edits.push({ beat: score.cues[i].tick, screen, pixel: b - 6 * screen });
+            edits.push({
+              beat: score.cues[i].tick,
+              screen,
+              pixel: b - 6 * screen,
+            });
           }
         return edits;
       }),
     );
     const order = (a: Edit[], b: Edit[]) => {
       for (let i = 0; i < a.length; i++) {
-        const d = a[i].beat - b[i].beat || a[i].screen - b[i].screen || a[i].pixel - b[i].pixel;
+        const d =
+          a[i].beat - b[i].beat ||
+          a[i].screen - b[i].screen ||
+          a[i].pixel - b[i].pixel;
         if (d) return d;
       }
       return 0;
     };
     lists.sort(order);
-    return { possible: true as const, edits: lists[0], size: k, ties: lists.length, ...info() };
+    return {
+      possible: true as const,
+      edits: lists[0],
+      size: k,
+      ties: lists.length,
+      ...info(),
+    };
   }
-  return { possible: false as const, reason: "No set of cue edits admits a guarantee", ...info() };
+  return {
+    possible: false as const,
+    reason: "No set of cue edits admits a guarantee",
+    ...info(),
+  };
 }
