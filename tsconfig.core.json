@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.json","include":["src/stage.ts","src/planner.ts","src/edits.ts"]}

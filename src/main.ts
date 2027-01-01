@@ -1,181 +1,182 @@
 import "reflect-metadata";
-import { NestFactory } from "@nestjs/core";
 import {
-  Body,
-  Controller,
-  Get,
-  Post,
-  UseGuards,
-  Module,
-  Param,
-  Query,
-  Req,
-  Injectable,
-  ExecutionContext,
-  BadRequestException,
-  UnauthorizedException,
-  ValidationPipe,
-  Header,
+  BadRequestException, Body, Controller, ForbiddenException, Get, Header, Injectable, Module, Param,
+  PipeTransform, Post, Query, Req, Res, UseGuards, ValidationPipe,
 } from "@nestjs/common";
-import { static as files, Request, Response, NextFunction } from "express";
-import { compare, hashSync } from "bcryptjs";
-import jwt from "jsonwebtoken";
-import { randomUUID, randomBytes } from "node:crypto";
-import { hostname } from "node:os";
-import { collectDefaultMetrics, register, Histogram } from "prom-client";
-import { init, db, Ledger } from "./store";
-import { Command, Login } from "./show";
-import { score, model, recommend, analyse, inspect, options } from "./stage";
-const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
-if (
-  process.env.DATABASE_URL &&
-  (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)
-)
-  throw new Error("Set a shared signing key");
-const credentials = new Map(
-  ["director", "operator", "critic"].map((role) => {
-    const pass = process.env[role.toUpperCase() + "_PASSWORD"];
-    if (process.env.DATABASE_URL && !pass)
-      throw new Error("Configure role passwords");
-    return [role, hashSync(pass || role + "-local", 10)];
-  }),
-);
-const auth = { issuer: "parallax", audience: "console" };
-const latency = new Histogram({
-  name: "parallax_http_seconds",
-  help: "HTTP latency",
-  labelNames: ["method", "status"],
-  buckets: [0.005, 0.02, 0.05, 0.1, 0.25, 0.5, 1, 2, 5],
-});
+import { NestFactory } from "@nestjs/core";
+import { Request, Response, NextFunction, static as files } from "express";
+import { resolve } from "node:path";
+import { collectDefaultMetrics, register } from "prom-client";
+import { Guard, Sessions } from "./auth";
+import { cacheReady, connectCache } from "./cache";
+import { db, networked } from "./database";
+import { Engine } from "./engine";
+import { Call, Errors, node, trace } from "./http";
+import { Accept, Branch, Check, Command, Light, Login, NewShow, ScoreBody } from "./show";
+import { Ledger, currentModel, defaultScore } from "./store";
+import { Position, Score, examine, identity, probability, validateScore } from "./stage";
+
+const release = process.env.RELEASE || "development";
 collectDefaultMetrics();
+
 @Injectable()
-class Session {
-  canActivate(context: ExecutionContext) {
-    const req = context.switchToHttp().getRequest();
-    try {
-      const payload = jwt.verify(
-        (req.headers.authorization || "").replace(/^Bearer /, ""),
-        secret,
-        { ...auth, algorithms: ["HS256"] },
-      );
-      req.actor = payload.sub;
-    } catch {
-      throw new UnauthorizedException();
-    }
-    if (req.params.id && !/^[a-z0-9-]{1,40}$/.test(req.params.id))
-      throw new BadRequestException("Invalid show");
-    return true;
+class Version implements PipeTransform {
+  transform(v: unknown) {
+    if (v === undefined || v === "") return undefined;
+    if (typeof v !== "string" || !/^\d{1,6}$/.test(v)) throw new BadRequestException("at must be a version number");
+    return Number(v);
   }
 }
+const sound = (score: Score) => {
+  const details = validateScore(score);
+  if (details.length) throw new BadRequestException({ message: "The score is not valid", details });
+  return score;
+};
+const director = (req: Call) => {
+  if (req.actor !== "director") throw new ForbiddenException("Only the director may do this");
+};
+
 @Controller()
 class Public {
+  constructor(private readonly sessions: Sessions) {}
   @Get("health") async health() {
     await db.query("SELECT 1");
-    return { ok: true, node: hostname() };
+    return { ok: true, node, release, cache: cacheReady() };
   }
-  @Get("metrics")
-  @Header("Content-Type", "text/plain; version=0.0.4")
-  metrics() {
+  @Get("metrics") @Header("Content-Type", "text/plain; version=0.0.4") metrics() {
     return register.metrics();
   }
-  @Post("login") async login(@Body() input: Login) {
-    if (!(await compare(input.password, credentials.get(input.name)!)))
-      throw new UnauthorizedException();
-    return {
-      role: input.name,
-      token: jwt.sign({}, secret, {
-        ...auth,
-        subject: input.name,
-        expiresIn: "45m",
-      }),
-    };
+  @Post("login") login(@Body() input: Login) {
+    return this.sessions.open(input.name, input.password);
+  }
+  @Post("logout") @UseGuards(Guard) logout(@Req() req: Call) {
+    return this.sessions.close(req.jti, req.exp);
   }
 }
 @Controller("api")
-@UseGuards(Session)
+@UseGuards(Guard)
 class ConsoleApi {
-  constructor(private readonly ledger: Ledger) {}
-  @Get("score") score() {
-    return { ...score, model };
+  constructor(private readonly ledger: Ledger, private readonly engine: Engine) {}
+  @Get("session") session(@Req() req: Call) {
+    return { role: req.actor, expiresAt: new Date(req.exp * 1000).toISOString() };
   }
-  @Get("show/:id/plan") async plan(
-    @Param("id") id: string,
-    @Query("at") at?: string,
-  ) {
-    return recommend(
-      await this.ledger.read(id, at === undefined ? undefined : Number(at)),
-    );
+  /** Without a show this is the production's default score, as in the starter. */
+  @Get("score") async score(@Query("show") show?: string) {
+    if (!show) return { ...defaultScore, scoreId: identity(defaultScore), model: currentModel };
+    const c = await this.ledger.at(show);
+    return { ...c.score, scoreId: c.scoreId, model: c.model };
   }
-  @Get("show/:id/analysis") async analysis(
-    @Param("id") id: string,
-    @Query("at") at?: string,
-  ) {
-    const s = await this.ledger.read(
-      id,
-      at === undefined ? undefined : Number(at),
-    );
-    return { ...analyse(s), targets: options(s) };
+  @Get("scores/:sid") stored(@Param("sid") sid: string) {
+    return this.ledger.score(sid);
   }
-  @Post("show/:id/check") async check(
-    @Param("id") id: string,
-    @Body() input: { target: number[]; stall?: number },
-  ) {
-    const s = await this.ledger.read(id);
-    return { frame: inspect(s, input.target, input.stall) };
+  @Get("shows") shows() {
+    return this.ledger.shows();
   }
-  @Get("show/:id") state(@Param("id") id: string, @Query("at") at?: string) {
-    return this.ledger.read(id, at === undefined ? undefined : Number(at));
+  @Post("shows") create(@Body() b: NewShow, @Req() req: Call) {
+    director(req);
+    return this.ledger.create(b.id, sound(b.score), b.parent ?? null);
+  }
+  @Post("proposals/accept") accept(@Body() b: Accept, @Req() req: Call) {
+    director(req);
+    return this.ledger.accept(b.base, b.edits, b.show, b.parentShow ?? null);
+  }
+  @Post("lab/validate") validate(@Body() b: ScoreBody) {
+    const errors = validateScore(b.score);
+    return { valid: !errors.length, errors };
+  }
+  @Post("lab/assess") assess(@Body() b: ScoreBody) {
+    return this.engine.study("assess", sound(b.score), currentModel);
+  }
+  @Post("lab/concession") concession(@Body() b: ScoreBody) {
+    return this.engine.study("concession", sound(b.score), currentModel);
+  }
+  @Post("lab/certificate") labCertificate(@Body() b: ScoreBody) {
+    return this.engine.study("certificate", sound(b.score), currentModel);
+  }
+  @Post("model/predict") predict(@Body() b: Light) {
+    return { p: probability(currentModel, b), model: currentModel.version, modelId: identity(currentModel) };
+  }
+  @Get("show/:id/plan") async plan(@Param("id") id: string, @Query("at", Version) at?: number) {
+    const c = await this.ledger.at(id, at);
+    return { show: id, version: c.state.version, scoreId: c.scoreId, modelId: c.modelId,
+      ...(await this.engine.run("recommend", c.score, c.model, { state: c.state })) };
+  }
+  /** The policy at any hypothetical state, for a reviewer expanding branches. */
+  @Post("show/:id/explore") async explore(@Param("id") id: string, @Body() b: Branch) {
+    const c = await this.ledger.at(id);
+    const state = this.branch(c.score, b);
+    return { show: id, version: c.state.version, scoreId: c.scoreId, modelId: c.modelId,
+      ...(await this.engine.run("recommend", c.score, c.model, { state })) };
+  }
+  @Get("show/:id/analysis") async analysis(@Param("id") id: string, @Query("at", Version) at?: number) {
+    const c = await this.ledger.at(id, at);
+    return { view: await this.ledger.read(id, at), ...(await this.engine.study("assess", c.score, c.model)) };
+  }
+  @Get("show/:id/compare") async compare(@Param("id") id: string) {
+    const c = await this.ledger.at(id);
+    return { show: id, scoreId: c.scoreId, modelId: c.modelId, ...(await this.engine.study("compare", c.score, c.model)) };
+  }
+  @Get("show/:id/certificate") async certificate(@Param("id") id: string) {
+    const c = await this.ledger.at(id);
+    return this.engine.study("certificate", c.score, c.model);
+  }
+  @Get("show/:id/report") report(@Param("id") id: string, @Query("at", Version) at?: number) {
+    return this.ledger.report(id, at);
   }
   @Get("show/:id/events") events(@Param("id") id: string) {
     return this.ledger.events(id);
   }
-  @Post("show/:id") command(
-    @Param("id") id: string,
-    @Body() c: Command,
-    @Req() req: Request & { actor: string },
+  @Post("show/:id/check") async check(@Param("id") id: string, @Body() b: Check, @Query("at", Version) at?: number) {
+    const c = await this.ledger.at(id, at);
+    const s: Position = b.from ? this.branch(c.score, b.from as Branch) : c.state;
+    const r = examine(c.score, c.model, s, b.target, b.stall ?? -1);
+    const safe = r.ok && !!r.frame && (await this.engine.run<boolean>("admissible", c.score, c.model, { state: s, target: b.target }));
+    return { preview: true, show: id, version: c.state.version, admissible: safe, ...r };
+  }
+  @Get("show/:id") state(@Param("id") id: string, @Query("at", Version) at?: number) {
+    return this.ledger.read(id, at);
+  }
+  @Post("show/:id") async command(
+    @Param("id") id: string, @Body() c: Command, @Req() req: Call, @Res({ passthrough: true }) res: Response,
   ) {
-    return this.ledger.apply(id, c, req.actor);
+    req.outcome = { show: id, key: c.key, action: c.action };
+    const r = await this.ledger.apply(id, c, req.actor, req.request);
+    res.setHeader("X-Replayed", String(r.replayed));
+    req.outcome = { ...req.outcome, version: (r.body as { version: number }).version, replayed: r.replayed };
+    return r.body;
+  }
+  private branch(score: Score, b: Branch): Position {
+    const ok = Number.isInteger(b.tick) && b.tick >= 0 && b.tick <= score.haze.length && typeof b.fault === "boolean" &&
+      Array.isArray(b.cells) && b.cells.length === score.home.length && new Set(b.cells).size === b.cells.length &&
+      b.cells.every((c) => Number.isInteger(c) && c >= 0 && c < 18 && !score.blocked.includes(c));
+    if (!ok) throw new BadRequestException("The branch is not a legal pose of this score");
+    return { tick: b.tick, cells: b.cells, fault: b.fault, energy: 0, loss: 0, previous: null };
   }
 }
-@Module({ controllers: [Public, ConsoleApi], providers: [Session, Ledger] })
+@Module({ controllers: [Public, ConsoleApi], providers: [Engine, Ledger, Sessions, Guard] })
 class App {}
+
 async function main() {
-  await init();
-  const app = await NestFactory.create(App);
-  app.useGlobalPipes(
-    new ValidationPipe({
-      transform: true,
-      whitelist: true,
-      forbidNonWhitelisted: true,
-    }),
-  );
-  app.use((req: Request, res: Response, next: NextFunction) => {
-    const request = randomUUID(),
-      stop = latency.startTimer();
-    res.setHeader("X-Request-Id", request);
-    res.setHeader("X-Node", hostname());
-    res.on("finish", () => {
-      const seconds = stop({
-        method: req.method,
-        status: String(res.statusCode),
-      });
-      console.log(
-        JSON.stringify({
-          request,
-          node: hostname(),
-          method: req.method,
-          path: req.path,
-          status: res.statusCode,
-          seconds,
-        }),
-      );
-    });
-    next();
-  });
+  await db.initialize();
+  if (networked && (await db.showMigrations())) throw new Error("Run node dist/migrate.js before starting");
+  connectCache();
+  const app = await NestFactory.create(App, { logger: ["error", "warn"] });
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }));
+  app.useGlobalFilters(new Errors());
+  app.enableShutdownHooks();
+  app.use(trace);
   app.use(files("public"));
-  await app.listen(
-    Number(process.env.PORT || 3000),
-    process.env.HOST || "127.0.0.1",
+  // Routed views are addresses of the single page.
+  app.use((req: Request, res: Response, next: NextFunction) =>
+    req.method === "GET" && !/^\/(api|health|metrics)(\/|$)/.test(req.path) && !req.path.includes(".")
+      ? res.sendFile(resolve("public/index.html"))
+      : next(),
   );
+  void app.get(Engine).run("certified", defaultScore, currentModel);
+  await app.listen(Number(process.env.PORT || 3000), process.env.HOST || "127.0.0.1");
+  console.log(JSON.stringify({ event: "ready", node, release }));
 }
-void main();
+main().catch((e) => {
+  console.error(JSON.stringify({ event: "failed_start", message: e.message }));
+  process.exit(1);
+});

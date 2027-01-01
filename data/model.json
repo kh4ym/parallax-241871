@@ -1,11 +1,57 @@
 {
-  "version": "logit-1",
+  "version": "visibility-2",
+  "kind": "logistic",
   "w": [
-    -2.6939861430726713,
-    3.9697883335871547,
-    3.1858117728738486,
-    -2.459816550786133
+    -2.655662503542599,
+    3.9540027003309084,
+    3.158025783143512,
+    -2.4509458503250676
   ],
-  "brier": 0.16548218061506334,
-  "trainingRows": 1800
+  "features": [
+    "1",
+    "contrast/100",
+    "focus/100",
+    "haze/25"
+  ],
+  "choice": "logistic ridge=0",
+  "trainedOn": "sessions 1-90",
+  "trainingRows": 1800,
+  "dataHash": "cc8373043c694af7",
+  "calibration": [
+    {
+      "band": "[0.0, 0.2)",
+      "n": 281,
+      "empty": false,
+      "predicted": 0.1037043483718158,
+      "observed": 0.1103202846975089
+    },
+    {
+      "band": "[0.2, 0.4)",
+      "n": 202,
+      "empty": false,
+      "predicted": 0.30262135997569384,
+      "observed": 0.2871287128712871
+    },
+    {
+      "band": "[0.4, 0.6)",
+      "n": 178,
+      "empty": false,
+      "predicted": 0.49868583147016315,
+      "observed": 0.4887640449438202
+    },
+    {
+      "band": "[0.6, 0.8)",
+      "n": 174,
+      "empty": false,
+      "predicted": 0.6922928272159339,
+      "observed": 0.6896551724137931
+    },
+    {
+      "band": "[0.8, 1.0]",
+      "n": 165,
+      "empty": false,
+      "predicted": 0.8862588242304353,
+      "observed": 0.8727272727272727
+    }
+  ]
 }
