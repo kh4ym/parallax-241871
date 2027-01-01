@@ -9,3 +9,4 @@ coverage
 exports/
 test-results
 *.dump
+.baseline

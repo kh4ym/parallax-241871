@@ -12,3 +12,4 @@ evidence
 test-results
 *.zip
 *.pdf
+.baseline

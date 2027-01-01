@@ -1,0 +1,46 @@
+{
+ "note": "The Ferryman with West pixel 4 toggled at beat 4",
+ "placements": [
+  {
+   "beat": 2,
+   "sets": 1,
+   "assignments": 6
+  },
+  {
+   "beat": 4,
+   "sets": 0,
+   "assignments": 0
+  },
+  {
+   "beat": 6,
+   "sets": 1,
+   "assignments": 6
+  },
+  {
+   "beat": 8,
+   "sets": 1,
+   "assignments": 6
+  }
+ ],
+ "uninterrupted": null,
+ "guaranteed": null,
+ "concession": {
+  "possible": true,
+  "edits": [
+   {
+    "beat": 4,
+    "screen": 1,
+    "pixel": 4
+   }
+  ],
+  "size": 1,
+  "ties": 1,
+  "scoreId": "eb6f4a85dd0f3eab",
+  "nodes": 5,
+  "elapsedMs": 23
+ },
+ "revisedGuarantee": [
+  14,
+  1538
+ ]
+}

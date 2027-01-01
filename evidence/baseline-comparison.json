@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Row wrap",
+    "input": "cube at 2 sent to 3",
+    "expected": "refused",
+    "starter": "accepted",
+    "release": "step",
+    "reasoning": "Cells 2 and 3 differ by one but lie on different rows; compare coordinates, not cell numbers.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  },
+  {
+    "name": "Retained wall",
+    "input": "from 0,2,16 at beat 2 to 3,2,16 with the seal split over two frames (Orbit seal 0,2,6): poses 0,2,16 then 1,2,12",
+    "expected": "breach when W(t-1) and W(t) cover the seal",
+    "starter": "accepted",
+    "release": "breach",
+    "reasoning": "The visible image is a union of two frames.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  },
+  {
+    "name": "Extra dark pixel",
+    "input": "cue asks East 0,2 while the pose also darkens 4",
+    "expected": "cue not matched",
+    "starter": "accepted",
+    "release": "cue",
+    "reasoning": "Sets must be equal, not contained.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  },
+  {
+    "name": "Stall allowance",
+    "input": "state with the stall used, then a full beat",
+    "expected": "stall stays used",
+    "starter": "false",
+    "release": "true",
+    "reasoning": "At most one stall in the whole performance.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  },
+  {
+    "name": "Focus after a stall",
+    "input": "A to 3, A stalls, same weights",
+    "expected": "focus 100, the same loss as the referee",
+    "starter": "114",
+    "release": "64",
+    "reasoning": "Focus counts cubes that actually moved.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  },
+  {
+    "name": "Planner objective",
+    "input": "The Twins from the opening",
+    "expected": "guaranteed pair over every stall",
+    "starter": "energy 12, no stall considered",
+    "release": "(14,2016) guaranteed",
+    "reasoning": "The starter minimised energy for full execution only and merged poses that differ by label.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  },
+  {
+    "name": "Inadmissible target",
+    "input": "wait at home on beat 1",
+    "expected": "refused",
+    "starter": "Pending",
+    "release": "refused: A permitted stall would leave no route to the closing pose",
+    "reasoning": "Waiting leaves one beat to reach the first cue, so a stall would ruin it.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  },
+  {
+    "name": "Missing receipt",
+    "input": "record without a stall index",
+    "expected": "refused",
+    "starter": "accepted as full execution",
+    "release": "refused: record requires stall",
+    "reasoning": "An outcome must be stated by the operator.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  },
+  {
+    "name": "Cache identity",
+    "input": "pinned read followed by a live read",
+    "expected": "each version has its own entry",
+    "starter": "one key per show for every version (read from source)",
+    "release": "key contains show, score, model and version",
+    "reasoning": "A pinned view could be served as the live view.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  },
+  {
+    "name": "Repeated key",
+    "input": "same key after later decisions",
+    "expected": "original response",
+    "starter": "current state returned (read from source)",
+    "release": "stored original response",
+    "reasoning": "The reply must describe the decision that key made.",
+    "check": "tests/rules.test.cjs or tests/integration.test.cjs"
+  }
+]

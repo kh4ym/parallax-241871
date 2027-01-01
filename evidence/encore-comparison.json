@@ -1,0 +1,262 @@
+{
+ "recorded": [
+  {
+   "tick": 1,
+   "cells": [
+    1,
+    8,
+    13
+   ],
+   "fault": true,
+   "total": [
+    2,
+    114
+   ],
+   "ok": true
+  },
+  {
+   "tick": 2,
+   "cells": [
+    1,
+    7,
+    13
+   ],
+   "fault": true,
+   "total": [
+    3,
+    370
+   ],
+   "ok": true
+  },
+  {
+   "tick": 3,
+   "cells": [
+    10,
+    16,
+    13
+   ],
+   "fault": true,
+   "total": [
+    7,
+    598
+   ],
+   "ok": true
+  },
+  {
+   "tick": 4,
+   "cells": [
+    10,
+    16,
+    13
+   ],
+   "fault": true,
+   "total": [
+    7,
+    729
+   ],
+   "ok": true
+  },
+  {
+   "tick": 5,
+   "cells": [
+    1,
+    7,
+    13
+   ],
+   "fault": true,
+   "total": [
+    11,
+    1315
+   ],
+   "ok": true
+  },
+  {
+   "tick": 6,
+   "cells": [
+    1,
+    7,
+    13
+   ],
+   "fault": true,
+   "total": [
+    11,
+    1407
+   ],
+   "ok": true
+  },
+  {
+   "tick": 7,
+   "cells": [
+    0,
+    8,
+    13
+   ],
+   "fault": true,
+   "total": [
+    13,
+    1602
+   ],
+   "ok": true
+  },
+  {
+   "tick": 8,
+   "cells": [
+    0,
+    8,
+    13
+   ],
+   "fault": true,
+   "total": [
+    13,
+    1672
+   ],
+   "ok": true
+  }
+ ],
+ "uninterrupted": [
+  {
+   "tick": 1,
+   "cells": [
+    1,
+    7,
+    13
+   ],
+   "fault": false,
+   "total": [
+    2,
+    195
+   ],
+   "ok": true
+  },
+  {
+   "tick": 2,
+   "cells": [
+    1,
+    7,
+    13
+   ],
+   "fault": false,
+   "total": [
+    2,
+    350
+   ],
+   "ok": true
+  },
+  {
+   "tick": 3,
+   "cells": [
+    10,
+    16,
+    13
+   ],
+   "fault": false,
+   "total": [
+    6,
+    578
+   ],
+   "ok": true
+  },
+  {
+   "tick": 4,
+   "cells": [
+    10,
+    16,
+    13
+   ],
+   "fault": false,
+   "total": [
+    6,
+    709
+   ],
+   "ok": true
+  },
+  {
+   "tick": 5,
+   "cells": [
+    1,
+    7,
+    13
+   ],
+   "fault": false,
+   "total": [
+    10,
+    1295
+   ],
+   "ok": true
+  },
+  {
+   "tick": 6,
+   "cells": [
+    1,
+    7,
+    13
+   ],
+   "fault": false,
+   "total": [
+    10,
+    1387
+   ],
+   "ok": true
+  },
+  {
+   "tick": 7,
+   "cells": [
+    0,
+    8,
+    13
+   ],
+   "fault": false,
+   "total": [
+    12,
+    1582
+   ],
+   "ok": true
+  },
+  {
+   "tick": 8,
+   "cells": [
+    0,
+    8,
+    13
+   ],
+   "fault": false,
+   "total": [
+    12,
+    1652
+   ],
+   "ok": true
+  }
+ ],
+ "firstDivergence": 1,
+ "firstReturn": 2,
+ "continuations": {
+  "recorded": {
+   "fault": true,
+   "possible": 65,
+   "admissible": 16,
+   "target": [
+    1,
+    16,
+    13
+   ],
+   "guaranteed": [
+    10,
+    1145
+   ]
+  },
+  "uninterrupted": {
+   "fault": false,
+   "possible": 65,
+   "admissible": 1,
+   "target": [
+    10,
+    16,
+    13
+   ],
+   "guaranteed": [
+    12,
+    1188
+   ]
+  }
+ }
+}

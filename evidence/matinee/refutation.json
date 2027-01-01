@@ -1,0 +1,329 @@
+{
+ "format": "parallax-certificate-1",
+ "scoreId": "837afcb71c319d66",
+ "modelId": "d99a81638c720921",
+ "modelVersion": "visibility-2",
+ "root": "0|0,2,16|0",
+ "kind": "impossible",
+ "refutations": {
+  "0|0,2,16|0": {
+   "moves": [
+    {
+     "target": [
+      0,
+      1,
+      7
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      1,
+      13
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      1,
+      15
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      1,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      1,
+      17
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      2,
+      7
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      2,
+      13
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      2,
+      15
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      2,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      2,
+      17
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      5,
+      7
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      5,
+      13
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      5,
+      15
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      5,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      5,
+      17
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      11,
+      7
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      11,
+      13
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      11,
+      15
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      11,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      0,
+      11,
+      17
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      1,
+      2,
+      7
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      1,
+      2,
+      13
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      1,
+      2,
+      15
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      1,
+      2,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      1,
+      2,
+      17
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      1,
+      5,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      1,
+      11,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      3,
+      1,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      3,
+      2,
+      7
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      3,
+      2,
+      13
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      3,
+      2,
+      15
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      3,
+      2,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      3,
+      2,
+      17
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      3,
+      5,
+      16
+     ],
+     "outcome": 0,
+     "violation": "cue"
+    },
+    {
+     "target": [
+      3,
+      11,
+      16
+     ],
+     "outcome": -1,
+     "violation": "cue"
+    }
+   ]
+  }
+ }
+}

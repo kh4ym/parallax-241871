@@ -1,0 +1,74 @@
+{
+ "note": "The Twins with its first cue moved from beat 2 to beat 1",
+ "placements": [
+  {
+   "beat": 1,
+   "sets": 1,
+   "assignments": 6
+  },
+  {
+   "beat": 4,
+   "sets": 1,
+   "assignments": 6
+  },
+  {
+   "beat": 6,
+   "sets": 1,
+   "assignments": 6
+  },
+  {
+   "beat": 8,
+   "sets": 1,
+   "assignments": 6
+  }
+ ],
+ "uninterrupted": [
+  12,
+  1699
+ ],
+ "guaranteed": null,
+ "concession": {
+  "possible": true,
+  "edits": [
+   {
+    "beat": 1,
+    "screen": 1,
+    "pixel": 0
+   },
+   {
+    "beat": 1,
+    "screen": 1,
+    "pixel": 1
+   },
+   {
+    "beat": 1,
+    "screen": 2,
+    "pixel": 0
+   },
+   {
+    "beat": 1,
+    "screen": 2,
+    "pixel": 2
+   },
+   {
+    "beat": 1,
+    "screen": 2,
+    "pixel": 3
+   },
+   {
+    "beat": 1,
+    "screen": 2,
+    "pixel": 5
+   }
+  ],
+  "size": 6,
+  "ties": 1,
+  "scoreId": "837afcb71c319d66",
+  "nodes": 125,
+  "elapsedMs": 83
+ },
+ "revisedGuarantee": [
+  14,
+  2123
+ ]
+}

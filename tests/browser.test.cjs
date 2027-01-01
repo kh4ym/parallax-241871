@@ -29,7 +29,6 @@ async function desk(role, show, size = { width: 1280, height: 900 }) {
   await page.getByLabel("Desk").selectOption(role);
   await page.getByLabel("Password").fill(pass(role));
   await page.getByRole("button", { name: "Sign in" }).click();
-  await page.goto(`${base}/show/${show}/stage`);
   await page.getByTestId("phase").waitFor();
   return page;
 }
@@ -98,7 +97,10 @@ test("journey 2: a preview never moves the live show; a pinned version survives 
   await d.getByTestId("notice").filter({ hasText: "Refused" }).waitFor();
   await version(d, 1);
   await snap(d, "7-refused");
-  await d.getByRole("button", { name: /^East pixel 4, dark/ }).click();
+  await d
+    .getByRole("button", { name: /^East pixel 4, dark/ })
+    .first()
+    .click();
   assert.match(
     await d.getByTestId("inspector").first().innerText(),
     /C in cell 16/,

@@ -1,0 +1,188 @@
+{
+ "The Twins": {
+  "visibility-2": {
+   "target": [
+    3,
+    5,
+    16
+   ],
+   "guaranteed": [
+    14,
+    2016
+   ],
+   "uninterrupted": [
+    12,
+    1936
+   ],
+   "possible": 35,
+   "admissible": 1,
+   "worstStall": [
+    "beat 5 cube B"
+   ]
+  },
+  "starter logit-1": {
+   "target": [
+    3,
+    5,
+    16
+   ],
+   "guaranteed": [
+    14,
+    2031
+   ],
+   "uninterrupted": [
+    12,
+    1953
+   ],
+   "possible": 35,
+   "admissible": 1,
+   "worstStall": [
+    "beat 5 cube B"
+   ]
+  },
+  "fixed p=0.5": {
+   "target": [
+    3,
+    5,
+    16
+   ],
+   "guaranteed": [
+    14,
+    4000
+   ],
+   "uninterrupted": [
+    12,
+    4000
+   ],
+   "possible": 35,
+   "admissible": 1,
+   "worstStall": [
+    "beat 5 cube A"
+   ]
+  }
+ },
+ "The Ferryman": {
+  "visibility-2": {
+   "target": [
+    1,
+    7,
+    13
+   ],
+   "guaranteed": [
+    14,
+    1538
+   ],
+   "uninterrupted": [
+    12,
+    1652
+   ],
+   "possible": 42,
+   "admissible": 1,
+   "worstStall": [
+    "beat 5 cube A"
+   ]
+  },
+  "starter logit-1": {
+   "target": [
+    1,
+    7,
+    13
+   ],
+   "guaranteed": [
+    14,
+    1548
+   ],
+   "uninterrupted": [
+    12,
+    1665
+   ],
+   "possible": 42,
+   "admissible": 1,
+   "worstStall": [
+    "beat 5 cube A"
+   ]
+  },
+  "fixed p=0.5": {
+   "target": [
+    1,
+    7,
+    13
+   ],
+   "guaranteed": [
+    14,
+    4000
+   ],
+   "uninterrupted": [
+    12,
+    4000
+   ],
+   "possible": 42,
+   "admissible": 1,
+   "worstStall": [
+    "beat 5 cube A"
+   ]
+  }
+ },
+ "The Hurried Director": {
+  "visibility-2": {
+   "target": [
+    2,
+    7,
+    17
+   ],
+   "guaranteed": [
+    16,
+    1945
+   ],
+   "uninterrupted": [
+    14,
+    2009
+   ],
+   "possible": 27,
+   "admissible": 4,
+   "worstStall": [
+    "beat 5 cube A"
+   ]
+  },
+  "starter logit-1": {
+   "target": [
+    2,
+    7,
+    17
+   ],
+   "guaranteed": [
+    16,
+    1963
+   ],
+   "uninterrupted": [
+    14,
+    2025
+   ],
+   "possible": 27,
+   "admissible": 4,
+   "worstStall": [
+    "beat 5 cube A"
+   ]
+  },
+  "fixed p=0.5": {
+   "target": [
+    2,
+    7,
+    17
+   ],
+   "guaranteed": [
+    16,
+    3000
+   ],
+   "uninterrupted": [
+    14,
+    3000
+   ],
+   "possible": 27,
+   "admissible": 4,
+   "worstStall": [
+    "beat 5 cube A"
+   ]
+  }
+ }
+}

@@ -49,6 +49,27 @@ async function field(actions, id) {
   console.log(id, s.phase, rows.length);
   return rows;
 }
+/** Score-independent rehearsal: play the service's own preferred policy. */
+async function preferred(id) {
+  const t = {};
+  for (const r of ["director", "operator", "critic"]) t[r] = await login(r);
+  const path = "api/show/" + id,
+    send = (role, s, x) =>
+      request(path, t[role], {
+        ...x,
+        key: crypto.randomUUID(),
+        version: s.version,
+      });
+  let s = await request(path, t.director);
+  s = await send("director", s, { action: "open" });
+  while (s.tick < s.H) {
+    const { target } = await request(path + "/plan", t.director);
+    s = await send("director", s, { action: "queue", target });
+    s = await send("operator", s, { action: "record", stall: -1 });
+  }
+  s = await send("director", s, { action: "submit" });
+  s = await send("critic", s, { action: "publish" });
+  console.log(id, s.title, s.phase, s.version, `(${s.energy}, ${s.loss})`);
+}
 module.exports = { request, login, field };
-if (require.main === module)
-  field(require("../data/premiere.json"), "show-" + Date.now());
+if (require.main === module) preferred("show-" + Date.now());
