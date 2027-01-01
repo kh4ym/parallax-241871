@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "Parallax",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"{{role}}\", \"password\": \"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set('token', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Score",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/score",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Show",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/show/{{show}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Open",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/show/{{show}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\": \"open\", \"version\": 0, \"key\": \"{{$guid}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Plan",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/show/{{show}}/plan",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Journal",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/show/{{show}}/events",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Analysis",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/show/{{show}}/analysis",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "role",
+      "value": "director"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "show",
+      "value": "postman"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}

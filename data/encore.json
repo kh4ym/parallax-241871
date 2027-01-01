@@ -1,0 +1,107 @@
+[
+  {
+    "action": "open"
+  },
+  {
+    "action": "queue",
+    "target": [
+      1,
+      7,
+      13
+    ]
+  },
+  {
+    "action": "record",
+    "stall": 1
+  },
+  {
+    "action": "queue",
+    "target": [
+      1,
+      7,
+      13
+    ]
+  },
+  {
+    "action": "record",
+    "stall": -1
+  },
+  {
+    "action": "queue",
+    "target": [
+      10,
+      16,
+      13
+    ]
+  },
+  {
+    "action": "record",
+    "stall": -1
+  },
+  {
+    "action": "queue",
+    "target": [
+      10,
+      16,
+      13
+    ]
+  },
+  {
+    "action": "record",
+    "stall": -1
+  },
+  {
+    "action": "queue",
+    "target": [
+      1,
+      7,
+      13
+    ]
+  },
+  {
+    "action": "record",
+    "stall": -1
+  },
+  {
+    "action": "queue",
+    "target": [
+      1,
+      7,
+      13
+    ]
+  },
+  {
+    "action": "record",
+    "stall": -1
+  },
+  {
+    "action": "queue",
+    "target": [
+      0,
+      8,
+      13
+    ]
+  },
+  {
+    "action": "record",
+    "stall": -1
+  },
+  {
+    "action": "queue",
+    "target": [
+      0,
+      8,
+      13
+    ]
+  },
+  {
+    "action": "record",
+    "stall": -1
+  },
+  {
+    "action": "submit"
+  },
+  {
+    "action": "publish"
+  }
+]
