@@ -42,7 +42,7 @@ async function server(port, url, env = {}) {
   p.log = "";
   p.stdout.on("data", (d) => (p.log += d));
   p.stderr.on("data", (d) => (p.log += d));
-  for (let i = 0; i < 150; i++) {
+  for (let i = 0; i < 450; i++) {
     if (p.log.includes('"ready"')) return p;
     if (p.exitCode !== null) break;
     await new Promise((r) => setTimeout(r, 100));

@@ -1,83 +1,71 @@
-# PARALLAX | CS-301L
+# PARALLAX: The Fourth Shadow
 
-The examination paper defines the rules of the Shadow Studio. All performances, stage measurements and training examples are fictional. Preserve a baseline in your private repository.
+Rehearsal and performance system for the simulated tower. CS 301 L final examination.
+The original starter is kept as the Git tag `baseline`.
 
-## First launch
+## Run it on one machine (no Docker)
 
-Use Node.js 22.12 or later in the 22 series, or Node.js 24, with npm. In the directory containing package.json run
+Needs Node.js 22.12 or later with npm.
 
     npm ci
     npm run build
     npm test
     npm start
 
-Open http://127.0.0.1:3000/ in three independent browser profiles. Use the same show identifier on each desk. Choose 1 to 40 lowercase letters, digits or hyphens.
+Open http://127.0.0.1:3000/. Passwords: `director-local`, `operator-local`, `critic-local`. Use one browser profile per desk.
+For The Ferryman set `SCORE=tide` and `DB_FILE=tide.sqlite` before `npm start`.
 
-| Account | Local password | Desk |
-|---|---|---|
-| director | director-local | Choreography |
-| operator | operator-local | Playback |
-| critic | critic-local | Publication |
+## Run the full deployment
 
-Use the single-process profile only on a private development machine. It stores the local studio in parallax.sqlite. The Postman collection in ops uses collection variables. Set password before signing in. Run Sign in after changing roles. Use a new show identifier for each rehearsal.
-
-## Premiere records
-
-In another terminal in the same directory, run
-
-    npm run smoke
-    node scripts/field.cjs data/premiere.json premiere
-    node scripts/replay.cjs exports/premiere.json 3
-    node scripts/replay.cjs exports/premiere.json
-
-The optional integer selects the version to reproduce. The field client uses all three accounts and writes the journal in exports. Change the last argument of the field command for a new premiere. Use npm run load for a local workload.
-
-For the Ferryman score stop the first server. Set SCORE to tide and DB_FILE to tide.sqlite before starting the service. In Bash use
-
-    SCORE=tide DB_FILE=tide.sqlite npm start
-
-In PowerShell use
-
-    $env:SCORE="tide"
-    $env:DB_FILE="tide.sqlite"
-    npm start
-
-In the second terminal set SCORE to tide as well, using export SCORE=tide in Bash or $env:SCORE="tide" in PowerShell. Run
-
-    node scripts/field.cjs data/encore.json encore
-    node scripts/replay.cjs exports/encore.json
-
-Use separate databases per score. Return to The Twins by clearing both settings in fresh terminals.
-
-## Repository guide
-
-- data/orbit.json and data/tide.json define the two scores. The premiere and encore files are command inputs.
-- data/studio.json holds synthetic lighting observations. Run node scripts/generate.cjs to regenerate the records. Run npm run train on a working copy to write data/model.json. Restart the service after a model change. Run npm run evaluate for evaluation.
-- src contains the domain logic, service and persistence layer. web holds the React client. scripts provides local tools. Run npm run check and npm run build after editing.
-
-## Network deployment in the lab
-
-Use Docker with Compose v2. In a fresh working copy run these commands.
+Needs Docker with Compose v2.24 or later. Everything listens on 127.0.0.1 only.
 
     node scripts/setup.cjs
-    docker build -t parallax:local .
-    docker compose up --no-build -d --wait
-    docker compose ps
+    docker build --build-arg RELEASE=local -t plx241871:local .
+    docker compose up --no-build -d --wait db cache east west edge
+    docker compose up --no-build -d prometheus grafana
 
-Setup generates an untracked .env file once. Use its role passwords for the network profile. The NGINX address is http://127.0.0.1:8080/. The two services use PostgreSQL and Redis. Open Grafana at http://127.0.0.1:3100/ using admin and GRAFANA_PASSWORD. Open the Parallax dashboard. Prometheus runs at http://127.0.0.1:9090/. PostgreSQL runs ops/schema.sql when its named volume is first created. Stop the stack with docker compose down to retain the database.
+| Service | Address | Sign in |
+|---|---|---|
+| Application (two replicas behind NGINX) | http://127.0.0.1:18080 | role passwords in `.env` |
+| Prometheus | http://127.0.0.1:9190 | none |
+| Grafana, dashboard "Parallax \| Network" | http://127.0.0.1:13100 | admin, `GRAFANA_PASSWORD` in `.env` |
 
-Set BASE_URL to http://127.0.0.1:8080 using export BASE_URL=http://127.0.0.1:8080 in bash or $env:BASE_URL="http://127.0.0.1:8080" in PowerShell. Run network clients as follows.
+`docker compose down` stops the stack and keeps the database volume.
 
-    node --env-file=.env scripts/rehearsal.cjs
-    node --env-file=.env scripts/field.cjs
-    node --env-file=.env scripts/load.cjs
+## Commands
 
-## Release environment
+| Purpose | Command |
+|---|---|
+| Unit, oracle, certificate and edit tests | `npm test` |
+| Integration tests (real PostgreSQL and Redis) | `npm run test:integration` |
+| Browser journeys | `npx playwright install chromium`, then `npm run test:browser` |
+| Train the model and write the evaluation | `npm run train` |
+| Compare offline and deployed predictions | `npm run evaluate` |
+| Plan any score offline | `node scripts/plan.cjs data/orbit.json --out certificate.json` |
+| Verify a certificate independently | `node scripts/verify.cjs <score> <model> <certificate>` |
+| Play a command file | `node scripts/field.cjs data/premiere.json premiere` |
+| Replay a journal, whole or to a version | `node scripts/replay.cjs exports/premiere.json 3` |
+| Workload | `node scripts/workload.cjs --name healthy --pace 600` |
+| Lost replica | add `--stop west --down 5 --up 28` |
 
-Retain .github when importing the repository. GitHub Actions uses GHCR on main. Use a private repository with package publishing permission. Configure the studio environment with approvals and an isolated trusted Linux runner labelled parallax with Docker Compose, curl and registry pull access. RELEASE_DIR points to a private directory outside the checkout with a separately generated .env. Set ENABLE_RELEASE to yes only on the intended repository. The script uses the parallax Compose project and the local ports above.
+Against the deployment, set `BASE_URL=http://127.0.0.1:18080` and run Node with `--env-file=.env`.
+Integration and browser tests expect these two throwaway services:
 
-Use an isolated lab environment. Exclude private credentials, access tokens, development databases and dependency folders from submissions.
+    docker run -d --name t-pg -e POSTGRES_USER=stage -e POSTGRES_PASSWORD=test -p 127.0.0.1:55432:5432 postgres:17-alpine
+    docker run -d --name t-redis -p 127.0.0.1:56379:6379 redis:7-alpine
 
-Run node scripts/gallery.cjs after building to print a catalogue of stage poses for the selected score.
+## Where things are
 
-Use node scripts/rehearse.cjs data/premiere.json to project a sequence of targets across playback outcomes. With SCORE set to tide, use data/encore.json. The command writes JSON to standard output.
+| Path | Content |
+|---|---|
+| `src/stage.ts` | geometry, projections, validation, motion, cost |
+| `src/planner.ts` | exact policy, certificates, comparisons |
+| `src/edits.ts` | smallest concession |
+| `src/show.ts` | commands, authority, state transitions |
+| `src/store.ts`, `src/migrations.ts` | transactions, locks, journal, schema |
+| `src/engine.ts`, `src/worker.ts` | calculations outside the HTTP thread |
+| `src/auth.ts`, `src/http.ts`, `src/cache.ts`, `src/main.ts` | sessions, errors and logs, Redis, routes |
+| `scripts/lib` | referee and verifier, which import nothing from `src` |
+| `web` | React and Redux client |
+| `docs` | operations guide, decisions, work record |
+| `evidence` | machine-readable results used in the report |

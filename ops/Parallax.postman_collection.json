@@ -5,38 +5,168 @@
   },
   "item": [
     {
-      "name": "Sign in",
-      "request": {
-        "method": "POST",
-        "url": "{{base}}/login",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\"name\": \"{{role}}\", \"password\": \"{{password}}\"}"
-        }
-      },
+      "name": "Health",
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 201) pm.collectionVariables.set('token', pm.response.json().token);"
+              "pm.test(\"status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"show\",\"postman-\"+Date.now());"
             ]
           }
         }
-      ]
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Sign in director",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\",()=>pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"directorToken\",pm.response.json().token);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"director\",\"password\":\"{{directorPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Sign in operator",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\",()=>pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"operatorToken\",pm.response.json().token);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"operator\",\"password\":\"{{operatorPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Sign in critic",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\",()=>pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"criticToken\",pm.response.json().token);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"critic\",\"password\":\"{{criticPassword}}\"}"
+        }
+      }
     },
     {
       "name": "Score",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
       "request": {
         "method": "GET",
-        "url": "{{base}}/api/score",
         "header": [
           {
             "key": "Content-Type",
@@ -44,54 +174,148 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ]
-      }
-    },
-    {
-      "name": "Show",
-      "request": {
-        "method": "GET",
-        "url": "{{base}}/api/show/{{show}}",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
-          }
-        ]
-      }
-    },
-    {
-      "name": "Open",
-      "request": {
-        "method": "POST",
-        "url": "{{base}}/api/show/{{show}}",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          },
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
+            "value": "Bearer {{criticToken}}"
           }
         ],
+        "url": "{{baseUrl}}/api/score"
+      }
+    },
+    {
+      "name": "Without a token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 401\",()=>pm.response.to.have.status(401));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/score"
+      }
+    },
+    {
+      "name": "Open show",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\",()=>pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"version\",pm.response.json().version);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"key\",pm.variables.replaceIn(\"{{$guid}}\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{directorToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}",
         "body": {
           "mode": "raw",
-          "raw": "{\"action\": \"open\", \"version\": 0, \"key\": \"{{$guid}}\"}"
+          "raw": "{\"action\":\"open\",\"key\":\"{{key}}\",\"version\":0}"
+        }
+      }
+    },
+    {
+      "name": "Repeat the same command",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"original answer\",()=>pm.expect(pm.response.json().version).to.eql(1));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{directorToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\":\"open\",\"key\":\"{{key}}\",\"version\":0}"
         }
       }
     },
     {
       "name": "Plan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\",()=>pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"target\",JSON.stringify(pm.response.json().target));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
       "request": {
         "method": "GET",
-        "url": "{{base}}/api/show/{{show}}/plan",
         "header": [
           {
             "key": "Content-Type",
@@ -99,16 +323,35 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer {{token}}"
+            "value": "Bearer {{directorToken}}"
           }
-        ]
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}/plan"
       }
     },
     {
-      "name": "Journal",
+      "name": "Private preview",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\",()=>pm.response.to.have.status(201));",
+              "pm.test(\"preview\",()=>pm.expect(pm.response.json().admissible).to.be.true);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
       "request": {
-        "method": "GET",
-        "url": "{{base}}/api/show/{{show}}/events",
+        "method": "POST",
         "header": [
           {
             "key": "Content-Type",
@@ -116,16 +359,312 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer {{token}}"
+            "value": "Bearer {{criticToken}}"
           }
-        ]
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"target\":{{target}},\"stall\":-1}"
+        }
+      }
+    },
+    {
+      "name": "Queue frame",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\",()=>pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"version\",pm.response.json().version);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"key\",pm.variables.replaceIn(\"{{$guid}}\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{directorToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\":\"queue\",\"key\":\"{{key}}\",\"version\":{{version}},\"target\":{{target}}}"
+        }
+      }
+    },
+    {
+      "name": "Director may not record",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 403\",()=>pm.response.to.have.status(403));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{directorToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\":\"record\",\"key\":\"x1\",\"version\":{{version}},\"stall\":-1}"
+        }
+      }
+    },
+    {
+      "name": "Unknown field",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 400\",()=>pm.response.to.have.status(400));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{operatorToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\":\"record\",\"key\":\"x2\",\"version\":{{version}},\"stall\":-1,\"note\":\"x\"}"
+        }
+      }
+    },
+    {
+      "name": "Stale version",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 409\",()=>pm.response.to.have.status(409));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{operatorToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\":\"record\",\"key\":\"x3\",\"version\":1,\"stall\":-1}"
+        }
+      }
+    },
+    {
+      "name": "Record a stall of A",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\",()=>pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"version\",pm.response.json().version);",
+              "pm.test(\"stall used\",()=>pm.expect(pm.response.json().fault).to.be.true);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"key\",pm.variables.replaceIn(\"{{$guid}}\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{operatorToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\":\"record\",\"key\":\"{{key}}\",\"version\":{{version}},\"stall\":0}"
+        }
+      }
+    },
+    {
+      "name": "Pinned version 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"pending\",()=>pm.expect(pm.response.json().phase).to.eql(\"Pending\"));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{criticToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}?at=2"
+      }
+    },
+    {
+      "name": "Events",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"three decisions\",()=>pm.expect(pm.response.json().length).to.eql(3));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{criticToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}/events"
       }
     },
     {
       "name": "Analysis",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
       "request": {
         "method": "GET",
-        "url": "{{base}}/api/show/{{show}}/analysis",
         "header": [
           {
             "key": "Content-Type",
@@ -133,31 +672,207 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer {{token}}"
+            "value": "Bearer {{criticToken}}"
           }
-        ]
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}/analysis"
+      }
+    },
+    {
+      "name": "Compare policies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{criticToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}/compare"
+      }
+    },
+    {
+      "name": "Certificate",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{criticToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}/certificate"
+      }
+    },
+    {
+      "name": "Critic's report",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{criticToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/show/{{show}}/report"
+      }
+    },
+    {
+      "name": "Sign out critic",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 201\",()=>pm.response.to.have.status(201));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{criticToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/logout",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "After sign-out",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status 401\",()=>pm.response.to.have.status(401));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": []
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{criticToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/session"
       }
     }
   ],
   "variable": [
     {
-      "key": "base",
-      "value": "http://127.0.0.1:3000"
-    },
-    {
-      "key": "role",
-      "value": "director"
-    },
-    {
-      "key": "password",
+      "key": "show",
       "value": ""
     },
     {
-      "key": "show",
-      "value": "postman"
+      "key": "key",
+      "value": ""
     },
     {
-      "key": "token",
+      "key": "version",
+      "value": ""
+    },
+    {
+      "key": "target",
       "value": ""
     }
   ]

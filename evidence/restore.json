@@ -1,0 +1,96 @@
+{
+  "source": "PostgreSQL 17 container plx241871-exam",
+  "restoredInto": "separate PostgreSQL 18.1",
+  "backupBytes": 51967,
+  "restoredRows": {
+    "shows": 65,
+    "decisions": 663
+  },
+  "replayed": [
+    {
+      "show": "premiere",
+      "agreement": true,
+      "total": [
+        12,
+        1936
+      ]
+    },
+    {
+      "show": "show-1798778197560",
+      "agreement": true,
+      "total": [
+        12,
+        1936
+      ]
+    },
+    {
+      "show": "show-1798778603299",
+      "agreement": true,
+      "total": [
+        12,
+        1936
+      ]
+    }
+  ],
+  "interrupted": {
+    "show": "interrupted-mycicgw5",
+    "versionTwo": {
+      "phase": "Pending",
+      "pending": [
+        3,
+        5,
+        16
+      ],
+      "previous": null,
+      "cells": [
+        0,
+        2,
+        16
+      ],
+      "wall": [
+        0,
+        2,
+        8
+      ],
+      "stallUnused": true,
+      "sameAsBeforeBackup": true,
+      "replayAgrees": true,
+      "mayResume": "operator"
+    },
+    "live": {
+      "version": 3,
+      "sameAsBeforeBackup": true,
+      "policyBranch": {
+        "target": [
+          3,
+          5,
+          16
+        ],
+        "guaranteed": [
+          11,
+          1605
+        ]
+      }
+    },
+    "originalQueueAgain": {
+      "sameAnswer": true,
+      "journalRows": 3
+    },
+    "resumed": {
+      "queued": 4,
+      "recorded": 5,
+      "beat": 2
+    }
+  },
+  "mustSurvive": [
+    "show row: score id, model id, parent",
+    "score and model rows",
+    "decision rows: version, key, actor, command, response"
+  ],
+  "canBeRegenerated": [
+    "snapshot and show.state (by replay)",
+    "walls and projections",
+    "policy, values and certificates",
+    "Redis entries"
+  ]
+}

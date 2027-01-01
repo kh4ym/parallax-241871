@@ -1,6 +1,6 @@
 // Records alert transitions: node scripts/evidence/alerts.cjs <seconds>
 const fs = require("node:fs"),
-  base = process.env.PROMETHEUS || "http://127.0.0.1:19090",
+  base = process.env.PROMETHEUS || "http://127.0.0.1:9190",
   end = Date.now() + 1000 * +process.argv[2],
   log = [];
 let last = "";

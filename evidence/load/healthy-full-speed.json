@@ -1,8 +1,8 @@
 {
-  "run": "healthy-full-speed-myci5jqn",
+  "run": "healthy-full-speed-mycieaip",
   "seed": 20270101,
   "paceMs": 0,
-  "startedAt": "2027-01-01T04:38:15.190Z",
+  "startedAt": "2027-01-01T04:45:03.018Z",
   "base": "http://127.0.0.1:18080",
   "hardware": {
     "cpu": "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz",
@@ -15,29 +15,29 @@
   "mix": {
     "decision": 200,
     "read": 599,
-    "events": 56,
     "history": 105,
+    "events": 56,
     "conflict": 40
   },
-  "seconds": 4.9,
-  "throughput": 204.2,
+  "seconds": 5.58,
+  "throughput": 179.1,
   "liveReads": {
     "count": 599,
-    "p50": 41.5,
-    "p95": 167.1,
-    "max": 1131.4
+    "p50": 70.5,
+    "p95": 167.7,
+    "max": 612.2
   },
   "history": {
     "count": 105,
-    "p50": 48.5,
-    "p95": 143.9,
-    "max": 226.4
+    "p50": 76,
+    "p95": 161.4,
+    "max": 185.7
   },
   "decisions": {
     "count": 200,
-    "p50": 131.5,
-    "p95": 1032.9,
-    "max": 1509.9
+    "p50": 176.3,
+    "p95": 532.6,
+    "max": 629.1
   },
   "staleReads": 0,
   "timeouts": 0,
@@ -54,8 +54,8 @@
   },
   "outage": null,
   "nodesAfterwards": {
-    "west": 10,
-    "east": 10
+    "east": 10,
+    "west": 10
   },
   "reconciliation": {
     "acknowledged": 200,

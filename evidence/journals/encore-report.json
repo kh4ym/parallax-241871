@@ -1,0 +1,1469 @@
+{
+ "show": "encore",
+ "version": 19,
+ "phase": "Published",
+ "parent": null,
+ "score": {
+  "title": "The Ferryman",
+  "home": [
+   0,
+   8,
+   13
+  ],
+  "blocked": [
+   5,
+   11
+  ],
+  "seal": [
+   0,
+   4,
+   8
+  ],
+  "haze": [
+   2,
+   12,
+   4,
+   10,
+   20,
+   6,
+   2,
+   3
+  ],
+  "cues": [
+   {
+    "tick": 2,
+    "masks": [
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      4,
+      7
+     ]
+    ]
+   },
+   {
+    "tick": 4,
+    "masks": [
+     [
+      4
+     ],
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      1,
+      4,
+      7
+     ]
+    ]
+   },
+   {
+    "tick": 6,
+    "masks": [
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      4,
+      7
+     ]
+    ]
+   },
+   {
+    "tick": 8,
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      4,
+      8
+     ]
+    ]
+   }
+  ]
+ },
+ "scoreId": "ba2d12c608ba1ac8",
+ "modelId": "d99a81638c720921",
+ "model": {
+  "version": "visibility-2",
+  "kind": "logistic",
+  "w": [
+   -2.655662503542599,
+   3.9540027003309084,
+   3.158025783143512,
+   -2.4509458503250676
+  ],
+  "features": [
+   "1",
+   "contrast/100",
+   "focus/100",
+   "haze/25"
+  ],
+  "choice": "logistic ridge=0",
+  "trainedOn": "sessions 1-90",
+  "trainingRows": 1800,
+  "dataHash": "cc8373043c694af7",
+  "calibration": [
+   {
+    "band": "[0.0, 0.2)",
+    "n": 281,
+    "empty": false,
+    "predicted": 0.1037043483718158,
+    "observed": 0.1103202846975089
+   },
+   {
+    "band": "[0.2, 0.4)",
+    "n": 202,
+    "empty": false,
+    "predicted": 0.30262135997569384,
+    "observed": 0.2871287128712871
+   },
+   {
+    "band": "[0.4, 0.6)",
+    "n": 178,
+    "empty": false,
+    "predicted": 0.49868583147016315,
+    "observed": 0.4887640449438202
+   },
+   {
+    "band": "[0.6, 0.8)",
+    "n": 174,
+    "empty": false,
+    "predicted": 0.6922928272159339,
+    "observed": 0.6896551724137931
+   },
+   {
+    "band": "[0.8, 1.0]",
+    "n": 165,
+    "empty": false,
+    "predicted": 0.8862588242304353,
+    "observed": 0.8727272727272727
+   }
+  ]
+ },
+ "release": "b93176b8da1a91f46f6941629bfd9bee6ea3a84b",
+ "state": {
+  "phase": "Published",
+  "version": 19,
+  "pending": [],
+  "tick": 8,
+  "cells": [
+   0,
+   8,
+   13
+  ],
+  "energy": 13,
+  "loss": 1672,
+  "fault": true,
+  "previous": [
+   0,
+   8,
+   13
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "beats": [
+   {
+    "tick": 1,
+    "version": 3,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "stall": 1,
+    "cells": [
+     1,
+     8,
+     13
+    ],
+    "masks": [
+     [
+      1,
+      2,
+      4
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      4,
+      8
+     ],
+     [
+      1,
+      4,
+      7
+     ]
+    ],
+    "wall": {
+     "fresh": [
+      1
+     ],
+     "persisting": [
+      0
+     ],
+     "both": [
+      4,
+      7
+     ],
+     "visible": [
+      0,
+      1,
+      4,
+      7
+     ]
+    },
+    "immediate": [
+     2,
+     114
+    ],
+    "total": [
+     2,
+     114
+    ],
+    "preferred": [
+     1,
+     7,
+     13
+    ],
+    "followed": true
+   },
+   {
+    "tick": 2,
+    "version": 5,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "stall": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "masks": [
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      4,
+      7
+     ],
+     [
+      1,
+      3,
+      7
+     ]
+    ],
+    "wall": {
+     "fresh": [
+      3
+     ],
+     "persisting": [
+      4
+     ],
+     "both": [
+      1,
+      7
+     ],
+     "visible": [
+      1,
+      3,
+      4,
+      7
+     ]
+    },
+    "immediate": [
+     1,
+     256
+    ],
+    "total": [
+     3,
+     370
+    ],
+    "preferred": [
+     1,
+     7,
+     13
+    ],
+    "followed": true
+   },
+   {
+    "tick": 3,
+    "version": 7,
+    "target": [
+     10,
+     16,
+     13
+    ],
+    "stall": -1,
+    "cells": [
+     10,
+     16,
+     13
+    ],
+    "masks": [
+     [
+      4
+     ],
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      1,
+      4,
+      7
+     ],
+     [
+      6,
+      7,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [
+      6,
+      8
+     ],
+     "persisting": [
+      1,
+      3
+     ],
+     "both": [
+      7
+     ],
+     "visible": [
+      1,
+      3,
+      6,
+      7,
+      8
+     ]
+    },
+    "immediate": [
+     4,
+     228
+    ],
+    "total": [
+     7,
+     598
+    ],
+    "preferred": [
+     1,
+     16,
+     13
+    ],
+    "followed": false
+   },
+   {
+    "tick": 4,
+    "version": 9,
+    "target": [
+     10,
+     16,
+     13
+    ],
+    "stall": -1,
+    "cells": [
+     10,
+     16,
+     13
+    ],
+    "masks": [
+     [
+      4
+     ],
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      1,
+      4,
+      7
+     ],
+     [
+      6,
+      7,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [],
+     "persisting": [],
+     "both": [
+      6,
+      7,
+      8
+     ],
+     "visible": [
+      6,
+      7,
+      8
+     ]
+    },
+    "immediate": [
+     0,
+     131
+    ],
+    "total": [
+     7,
+     729
+    ],
+    "preferred": [
+     10,
+     16,
+     13
+    ],
+    "followed": true
+   },
+   {
+    "tick": 5,
+    "version": 11,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "stall": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "masks": [
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      4,
+      7
+     ],
+     [
+      1,
+      3,
+      7
+     ]
+    ],
+    "wall": {
+     "fresh": [
+      1,
+      3
+     ],
+     "persisting": [
+      6,
+      8
+     ],
+     "both": [
+      7
+     ],
+     "visible": [
+      1,
+      3,
+      6,
+      7,
+      8
+     ]
+    },
+    "immediate": [
+     4,
+     586
+    ],
+    "total": [
+     11,
+     1315
+    ],
+    "preferred": [
+     10,
+     16,
+     13
+    ],
+    "followed": false
+   },
+   {
+    "tick": 6,
+    "version": 13,
+    "target": [
+     1,
+     7,
+     13
+    ],
+    "stall": -1,
+    "cells": [
+     1,
+     7,
+     13
+    ],
+    "masks": [
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      4,
+      7
+     ],
+     [
+      1,
+      3,
+      7
+     ]
+    ],
+    "wall": {
+     "fresh": [],
+     "persisting": [],
+     "both": [
+      1,
+      3,
+      7
+     ],
+     "visible": [
+      1,
+      3,
+      7
+     ]
+    },
+    "immediate": [
+     0,
+     92
+    ],
+    "total": [
+     11,
+     1407
+    ],
+    "preferred": [
+     1,
+     7,
+     13
+    ],
+    "followed": true
+   },
+   {
+    "tick": 7,
+    "version": 15,
+    "target": [
+     0,
+     8,
+     13
+    ],
+    "stall": -1,
+    "cells": [
+     0,
+     8,
+     13
+    ],
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      4,
+      8
+     ],
+     [
+      0,
+      4,
+      7
+     ]
+    ],
+    "wall": {
+     "fresh": [
+      0,
+      4
+     ],
+     "persisting": [
+      1,
+      3
+     ],
+     "both": [
+      7
+     ],
+     "visible": [
+      0,
+      1,
+      3,
+      4,
+      7
+     ]
+    },
+    "immediate": [
+     2,
+     195
+    ],
+    "total": [
+     13,
+     1602
+    ],
+    "preferred": [
+     0,
+     7,
+     13
+    ],
+    "followed": false
+   },
+   {
+    "tick": 8,
+    "version": 17,
+    "target": [
+     0,
+     8,
+     13
+    ],
+    "stall": -1,
+    "cells": [
+     0,
+     8,
+     13
+    ],
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      4,
+      8
+     ],
+     [
+      0,
+      4,
+      7
+     ]
+    ],
+    "wall": {
+     "fresh": [],
+     "persisting": [],
+     "both": [
+      0,
+      4,
+      7
+     ],
+     "visible": [
+      0,
+      4,
+      7
+     ]
+    },
+    "immediate": [
+     0,
+     70
+    ],
+    "total": [
+     13,
+     1672
+    ],
+    "preferred": [
+     0,
+     8,
+     13
+    ],
+    "followed": true
+   }
+  ],
+  "total": [
+   13,
+   1672
+  ],
+  "guaranteed": [
+   14,
+   1538
+  ],
+  "firstAlternative": 3,
+  "verdict": "valid alternative"
+ },
+ "comparison": {
+  "policy": {
+   "guaranteed": [
+    14,
+    1538
+   ],
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       10,
+       16,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       10,
+       16,
+       13
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       10,
+       16,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       10,
+       16,
+       13
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 7,
+      "target": [
+       0,
+       8,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       8,
+       13
+      ]
+     },
+     {
+      "tick": 8,
+      "target": [
+       0,
+       8,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       8,
+       13
+      ]
+     }
+    ],
+    "total": [
+     12,
+     1652
+    ],
+    "completed": true
+   }
+  },
+  "greedy": {
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       10,
+       16,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       10,
+       16,
+       13
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       10,
+       16,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       10,
+       16,
+       13
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 7,
+      "target": [
+       0,
+       8,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       8,
+       13
+      ]
+     },
+     {
+      "tick": 8,
+      "target": [
+       0,
+       8,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       8,
+       13
+      ]
+     }
+    ],
+    "total": [
+     12,
+     1652
+    ],
+    "completed": true
+   }
+  },
+  "fixed": {
+   "targets": [
+    [
+     1,
+     7,
+     13
+    ],
+    [
+     1,
+     7,
+     13
+    ],
+    [
+     10,
+     16,
+     13
+    ],
+    [
+     10,
+     16,
+     13
+    ],
+    [
+     1,
+     7,
+     13
+    ],
+    [
+     1,
+     7,
+     13
+    ],
+    [
+     0,
+     8,
+     13
+    ],
+    [
+     0,
+     8,
+     13
+    ]
+   ],
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       10,
+       16,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       10,
+       16,
+       13
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       10,
+       16,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       10,
+       16,
+       13
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       1,
+       7,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       1,
+       7,
+       13
+      ]
+     },
+     {
+      "tick": 7,
+      "target": [
+       0,
+       8,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       8,
+       13
+      ]
+     },
+     {
+      "tick": 8,
+      "target": [
+       0,
+       8,
+       13
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       8,
+       13
+      ]
+     }
+    ],
+    "total": [
+     12,
+     1652
+    ],
+    "completed": true
+   }
+  },
+  "earliestDifference": {
+   "beat": 3,
+   "after": {
+    "beat": 1,
+    "label": "A"
+   },
+   "fixed": [
+    10,
+    16,
+    13
+   ],
+   "adaptive": [
+    1,
+    16,
+    13
+   ]
+  },
+  "note": "The adaptive policy changes its next target at the stated beat after the stated stall."
+ },
+ "events": [
+  {
+   "version": 1,
+   "actor": "director",
+   "action": "open",
+   "key": "dc3719e2-5e8b-4a21-a499-adf6841acff0",
+   "at": "2027-01-01T04:38:01.259Z",
+   "command": {
+    "key": "dc3719e2-5e8b-4a21-a499-adf6841acff0",
+    "version": 0,
+    "action": "open"
+   }
+  },
+  {
+   "version": 2,
+   "actor": "director",
+   "action": "queue",
+   "key": "030f7d82-aaab-4d5c-bd43-193c2ed9b275",
+   "at": "2027-01-01T04:38:01.355Z",
+   "command": {
+    "key": "030f7d82-aaab-4d5c-bd43-193c2ed9b275",
+    "version": 1,
+    "action": "queue",
+    "target": [
+     1,
+     7,
+     13
+    ]
+   }
+  },
+  {
+   "version": 3,
+   "actor": "operator",
+   "action": "record",
+   "key": "e3236b04-96b7-4c2f-a1f3-4e83606c6c8f",
+   "at": "2027-01-01T04:38:01.426Z",
+   "command": {
+    "key": "e3236b04-96b7-4c2f-a1f3-4e83606c6c8f",
+    "version": 2,
+    "action": "record",
+    "stall": 1
+   }
+  },
+  {
+   "version": 4,
+   "actor": "director",
+   "action": "queue",
+   "key": "034932e7-e6f7-470f-b64a-6f15e6ae37c3",
+   "at": "2027-01-01T04:38:01.492Z",
+   "command": {
+    "key": "034932e7-e6f7-470f-b64a-6f15e6ae37c3",
+    "version": 3,
+    "action": "queue",
+    "target": [
+     1,
+     7,
+     13
+    ]
+   }
+  },
+  {
+   "version": 5,
+   "actor": "operator",
+   "action": "record",
+   "key": "3585bcdf-0fad-4ff1-9525-0cae814cb283",
+   "at": "2027-01-01T04:38:01.538Z",
+   "command": {
+    "key": "3585bcdf-0fad-4ff1-9525-0cae814cb283",
+    "version": 4,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 6,
+   "actor": "director",
+   "action": "queue",
+   "key": "49c872f5-1ed4-4251-a527-4f343f7a335d",
+   "at": "2027-01-01T04:38:01.603Z",
+   "command": {
+    "key": "49c872f5-1ed4-4251-a527-4f343f7a335d",
+    "version": 5,
+    "action": "queue",
+    "target": [
+     10,
+     16,
+     13
+    ]
+   }
+  },
+  {
+   "version": 7,
+   "actor": "operator",
+   "action": "record",
+   "key": "d223a771-9604-4208-9898-88ced8d10c78",
+   "at": "2027-01-01T04:38:01.656Z",
+   "command": {
+    "key": "d223a771-9604-4208-9898-88ced8d10c78",
+    "version": 6,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 8,
+   "actor": "director",
+   "action": "queue",
+   "key": "c8796cca-43ec-49fb-88b4-9d6345d3c733",
+   "at": "2027-01-01T04:38:01.748Z",
+   "command": {
+    "key": "c8796cca-43ec-49fb-88b4-9d6345d3c733",
+    "version": 7,
+    "action": "queue",
+    "target": [
+     10,
+     16,
+     13
+    ]
+   }
+  },
+  {
+   "version": 9,
+   "actor": "operator",
+   "action": "record",
+   "key": "646eb594-8930-4bab-b925-48d3f2c67f06",
+   "at": "2027-01-01T04:38:01.802Z",
+   "command": {
+    "key": "646eb594-8930-4bab-b925-48d3f2c67f06",
+    "version": 8,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 10,
+   "actor": "director",
+   "action": "queue",
+   "key": "8fa4f5fc-00be-48f9-9438-c48d3e359ab7",
+   "at": "2027-01-01T04:38:01.857Z",
+   "command": {
+    "key": "8fa4f5fc-00be-48f9-9438-c48d3e359ab7",
+    "version": 9,
+    "action": "queue",
+    "target": [
+     1,
+     7,
+     13
+    ]
+   }
+  },
+  {
+   "version": 11,
+   "actor": "operator",
+   "action": "record",
+   "key": "44e8505a-a7c8-4db0-8465-7a50e16482d0",
+   "at": "2027-01-01T04:38:01.897Z",
+   "command": {
+    "key": "44e8505a-a7c8-4db0-8465-7a50e16482d0",
+    "version": 10,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 12,
+   "actor": "director",
+   "action": "queue",
+   "key": "8d0fee76-bf37-4669-97eb-8ec5cb344f3f",
+   "at": "2027-01-01T04:38:01.942Z",
+   "command": {
+    "key": "8d0fee76-bf37-4669-97eb-8ec5cb344f3f",
+    "version": 11,
+    "action": "queue",
+    "target": [
+     1,
+     7,
+     13
+    ]
+   }
+  },
+  {
+   "version": 13,
+   "actor": "operator",
+   "action": "record",
+   "key": "add516e9-7f5c-4f3e-8c23-9cf18d448f68",
+   "at": "2027-01-01T04:38:01.990Z",
+   "command": {
+    "key": "add516e9-7f5c-4f3e-8c23-9cf18d448f68",
+    "version": 12,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 14,
+   "actor": "director",
+   "action": "queue",
+   "key": "553899e4-9a79-4823-ad26-4c0f213022db",
+   "at": "2027-01-01T04:38:02.059Z",
+   "command": {
+    "key": "553899e4-9a79-4823-ad26-4c0f213022db",
+    "version": 13,
+    "action": "queue",
+    "target": [
+     0,
+     8,
+     13
+    ]
+   }
+  },
+  {
+   "version": 15,
+   "actor": "operator",
+   "action": "record",
+   "key": "46b9959d-a735-4afc-b833-d7db1d51fb19",
+   "at": "2027-01-01T04:38:02.118Z",
+   "command": {
+    "key": "46b9959d-a735-4afc-b833-d7db1d51fb19",
+    "version": 14,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 16,
+   "actor": "director",
+   "action": "queue",
+   "key": "55c7e87e-e28d-48eb-aa6b-a785cfd423c1",
+   "at": "2027-01-01T04:38:02.187Z",
+   "command": {
+    "key": "55c7e87e-e28d-48eb-aa6b-a785cfd423c1",
+    "version": 15,
+    "action": "queue",
+    "target": [
+     0,
+     8,
+     13
+    ]
+   }
+  },
+  {
+   "version": 17,
+   "actor": "operator",
+   "action": "record",
+   "key": "300cd853-5e6b-4b73-b7cc-3f90d38cdac4",
+   "at": "2027-01-01T04:38:02.260Z",
+   "command": {
+    "key": "300cd853-5e6b-4b73-b7cc-3f90d38cdac4",
+    "version": 16,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 18,
+   "actor": "director",
+   "action": "submit",
+   "key": "08da742a-ee37-4ea3-96c6-3379bdaaf8c2",
+   "at": "2027-01-01T04:38:02.378Z",
+   "command": {
+    "key": "08da742a-ee37-4ea3-96c6-3379bdaaf8c2",
+    "version": 17,
+    "action": "submit"
+   }
+  },
+  {
+   "version": 19,
+   "actor": "critic",
+   "action": "publish",
+   "key": "3f0d8b00-ed79-4db6-ae6b-71ef63c80d93",
+   "at": "2027-01-01T04:38:02.669Z",
+   "command": {
+    "key": "3f0d8b00-ed79-4db6-ae6b-71ef63c80d93",
+    "version": 18,
+    "action": "publish"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1458 @@
+{
+ "show": "premiere",
+ "version": 19,
+ "phase": "Published",
+ "parent": null,
+ "score": {
+  "title": "The Twins",
+  "home": [
+   0,
+   2,
+   16
+  ],
+  "blocked": [
+   4,
+   9
+  ],
+  "seal": [
+   0,
+   2,
+   6
+  ],
+  "haze": [
+   2,
+   12,
+   4,
+   10,
+   20,
+   6,
+   2,
+   3
+  ],
+  "cues": [
+   {
+    "tick": 2,
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      5,
+      7
+     ]
+    ]
+   },
+   {
+    "tick": 4,
+    "masks": [
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      3,
+      5,
+      7
+     ]
+    ]
+   },
+   {
+    "tick": 6,
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      5,
+      7
+     ]
+    ]
+   },
+   {
+    "tick": 8,
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      2,
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ "scoreId": "ecd2c7d94651171f",
+ "modelId": "d99a81638c720921",
+ "model": {
+  "version": "visibility-2",
+  "kind": "logistic",
+  "w": [
+   -2.655662503542599,
+   3.9540027003309084,
+   3.158025783143512,
+   -2.4509458503250676
+  ],
+  "features": [
+   "1",
+   "contrast/100",
+   "focus/100",
+   "haze/25"
+  ],
+  "choice": "logistic ridge=0",
+  "trainedOn": "sessions 1-90",
+  "trainingRows": 1800,
+  "dataHash": "cc8373043c694af7",
+  "calibration": [
+   {
+    "band": "[0.0, 0.2)",
+    "n": 281,
+    "empty": false,
+    "predicted": 0.1037043483718158,
+    "observed": 0.1103202846975089
+   },
+   {
+    "band": "[0.2, 0.4)",
+    "n": 202,
+    "empty": false,
+    "predicted": 0.30262135997569384,
+    "observed": 0.2871287128712871
+   },
+   {
+    "band": "[0.4, 0.6)",
+    "n": 178,
+    "empty": false,
+    "predicted": 0.49868583147016315,
+    "observed": 0.4887640449438202
+   },
+   {
+    "band": "[0.6, 0.8)",
+    "n": 174,
+    "empty": false,
+    "predicted": 0.6922928272159339,
+    "observed": 0.6896551724137931
+   },
+   {
+    "band": "[0.8, 1.0]",
+    "n": 165,
+    "empty": false,
+    "predicted": 0.8862588242304353,
+    "observed": 0.8727272727272727
+   }
+  ]
+ },
+ "release": "b93176b8da1a91f46f6941629bfd9bee6ea3a84b",
+ "state": {
+  "phase": "Published",
+  "version": 19,
+  "pending": [],
+  "tick": 8,
+  "cells": [
+   0,
+   2,
+   16
+  ],
+  "energy": 12,
+  "loss": 1936,
+  "fault": false,
+  "previous": [
+   0,
+   2,
+   16
+  ]
+ },
+ "audit": {
+  "ok": true,
+  "beats": [
+   {
+    "tick": 1,
+    "version": 3,
+    "target": [
+     3,
+     5,
+     16
+    ],
+    "stall": -1,
+    "cells": [
+     3,
+     5,
+     16
+    ],
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      5,
+      7
+     ],
+     [
+      1,
+      3,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [
+      1,
+      3
+     ],
+     "persisting": [
+      0,
+      2
+     ],
+     "both": [
+      8
+     ],
+     "visible": [
+      0,
+      1,
+      2,
+      3,
+      8
+     ]
+    },
+    "immediate": [
+     2,
+     195
+    ],
+    "total": [
+     2,
+     195
+    ],
+    "preferred": [
+     3,
+     5,
+     16
+    ],
+    "followed": true
+   },
+   {
+    "tick": 2,
+    "version": 5,
+    "target": [
+     3,
+     5,
+     16
+    ],
+    "stall": -1,
+    "cells": [
+     3,
+     5,
+     16
+    ],
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      5,
+      7
+     ],
+     [
+      1,
+      3,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [],
+     "persisting": [],
+     "both": [
+      1,
+      3,
+      8
+     ],
+     "visible": [
+      1,
+      3,
+      8
+     ]
+    },
+    "immediate": [
+     0,
+     155
+    ],
+    "total": [
+     2,
+     350
+    ],
+    "preferred": [
+     3,
+     5,
+     16
+    ],
+    "followed": true
+   },
+   {
+    "tick": 3,
+    "version": 7,
+    "target": [
+     12,
+     14,
+     16
+    ],
+    "stall": -1,
+    "cells": [
+     12,
+     14,
+     16
+    ],
+    "masks": [
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      3,
+      5,
+      7
+     ],
+     [
+      6,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [
+      6
+     ],
+     "persisting": [
+      1,
+      3
+     ],
+     "both": [
+      8
+     ],
+     "visible": [
+      1,
+      3,
+      6,
+      8
+     ]
+    },
+    "immediate": [
+     4,
+     394
+    ],
+    "total": [
+     6,
+     744
+    ],
+    "preferred": [
+     12,
+     14,
+     16
+    ],
+    "followed": true
+   },
+   {
+    "tick": 4,
+    "version": 9,
+    "target": [
+     12,
+     14,
+     16
+    ],
+    "stall": -1,
+    "cells": [
+     12,
+     14,
+     16
+    ],
+    "masks": [
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      3,
+      5,
+      7
+     ],
+     [
+      6,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [],
+     "persisting": [],
+     "both": [
+      6,
+      8
+     ],
+     "visible": [
+      6,
+      8
+     ]
+    },
+    "immediate": [
+     0,
+     249
+    ],
+    "total": [
+     6,
+     993
+    ],
+    "preferred": [
+     12,
+     14,
+     16
+    ],
+    "followed": true
+   },
+   {
+    "tick": 5,
+    "version": 11,
+    "target": [
+     3,
+     5,
+     16
+    ],
+    "stall": -1,
+    "cells": [
+     3,
+     5,
+     16
+    ],
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      5,
+      7
+     ],
+     [
+      1,
+      3,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [
+      1,
+      3
+     ],
+     "persisting": [
+      6
+     ],
+     "both": [
+      8
+     ],
+     "visible": [
+      1,
+      3,
+      6,
+      8
+     ]
+    },
+    "immediate": [
+     4,
+     586
+    ],
+    "total": [
+     10,
+     1579
+    ],
+    "preferred": [
+     3,
+     5,
+     16
+    ],
+    "followed": true
+   },
+   {
+    "tick": 6,
+    "version": 13,
+    "target": [
+     3,
+     5,
+     16
+    ],
+    "stall": -1,
+    "cells": [
+     3,
+     5,
+     16
+    ],
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      5,
+      7
+     ],
+     [
+      1,
+      3,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [],
+     "persisting": [],
+     "both": [
+      1,
+      3,
+      8
+     ],
+     "visible": [
+      1,
+      3,
+      8
+     ]
+    },
+    "immediate": [
+     0,
+     92
+    ],
+    "total": [
+     10,
+     1671
+    ],
+    "preferred": [
+     3,
+     5,
+     16
+    ],
+    "followed": true
+   },
+   {
+    "tick": 7,
+    "version": 15,
+    "target": [
+     0,
+     2,
+     16
+    ],
+    "stall": -1,
+    "cells": [
+     0,
+     2,
+     16
+    ],
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      2,
+      7
+     ],
+     [
+      0,
+      2,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [
+      0,
+      2
+     ],
+     "persisting": [
+      1,
+      3
+     ],
+     "both": [
+      8
+     ],
+     "visible": [
+      0,
+      1,
+      2,
+      3,
+      8
+     ]
+    },
+    "immediate": [
+     2,
+     195
+    ],
+    "total": [
+     12,
+     1866
+    ],
+    "preferred": [
+     0,
+     2,
+     16
+    ],
+    "followed": true
+   },
+   {
+    "tick": 8,
+    "version": 17,
+    "target": [
+     0,
+     2,
+     16
+    ],
+    "stall": -1,
+    "cells": [
+     0,
+     2,
+     16
+    ],
+    "masks": [
+     [
+      0,
+      2,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      2,
+      7
+     ],
+     [
+      0,
+      2,
+      8
+     ]
+    ],
+    "wall": {
+     "fresh": [],
+     "persisting": [],
+     "both": [
+      0,
+      2,
+      8
+     ],
+     "visible": [
+      0,
+      2,
+      8
+     ]
+    },
+    "immediate": [
+     0,
+     70
+    ],
+    "total": [
+     12,
+     1936
+    ],
+    "preferred": [
+     0,
+     2,
+     16
+    ],
+    "followed": true
+   }
+  ],
+  "total": [
+   12,
+   1936
+  ],
+  "guaranteed": [
+   14,
+   2016
+  ],
+  "firstAlternative": null,
+  "verdict": "preferred policy"
+ },
+ "comparison": {
+  "policy": {
+   "guaranteed": [
+    14,
+    2016
+   ],
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 7,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     },
+     {
+      "tick": 8,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     }
+    ],
+    "total": [
+     12,
+     1936
+    ],
+    "completed": true
+   }
+  },
+  "greedy": {
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 7,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     },
+     {
+      "tick": 8,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     }
+    ],
+    "total": [
+     12,
+     1936
+    ],
+    "completed": true
+   }
+  },
+  "fixed": {
+   "targets": [
+    [
+     3,
+     5,
+     16
+    ],
+    [
+     3,
+     5,
+     16
+    ],
+    [
+     12,
+     14,
+     16
+    ],
+    [
+     12,
+     14,
+     16
+    ],
+    [
+     3,
+     5,
+     16
+    ],
+    [
+     3,
+     5,
+     16
+    ],
+    [
+     0,
+     2,
+     16
+    ],
+    [
+     0,
+     2,
+     16
+    ]
+   ],
+   "traces": 9,
+   "completed": 9,
+   "failures": [],
+   "uninterrupted": {
+    "stall": null,
+    "beats": [
+     {
+      "tick": 1,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 2,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 3,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 4,
+      "target": [
+       12,
+       14,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       12,
+       14,
+       16
+      ]
+     },
+     {
+      "tick": 5,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 6,
+      "target": [
+       3,
+       5,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       3,
+       5,
+       16
+      ]
+     },
+     {
+      "tick": 7,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     },
+     {
+      "tick": 8,
+      "target": [
+       0,
+       2,
+       16
+      ],
+      "outcome": -1,
+      "cells": [
+       0,
+       2,
+       16
+      ]
+     }
+    ],
+    "total": [
+     12,
+     1936
+    ],
+    "completed": true
+   }
+  },
+  "earliestDifference": {
+   "beat": 3,
+   "after": {
+    "beat": 1,
+    "label": "A"
+   },
+   "fixed": [
+    12,
+    14,
+    16
+   ],
+   "adaptive": [
+    12,
+    5,
+    16
+   ]
+  },
+  "note": "The adaptive policy changes its next target at the stated beat after the stated stall."
+ },
+ "events": [
+  {
+   "version": 1,
+   "actor": "director",
+   "action": "open",
+   "key": "b7ff6ae9-7496-4ed5-b82b-fcb00c35cd8e",
+   "at": "2027-01-01T04:37:19.221Z",
+   "command": {
+    "key": "b7ff6ae9-7496-4ed5-b82b-fcb00c35cd8e",
+    "version": 0,
+    "action": "open"
+   }
+  },
+  {
+   "version": 2,
+   "actor": "director",
+   "action": "queue",
+   "key": "0f3dd008-dc9d-4bd0-9aa6-608cd0923934",
+   "at": "2027-01-01T04:37:19.596Z",
+   "command": {
+    "key": "0f3dd008-dc9d-4bd0-9aa6-608cd0923934",
+    "version": 1,
+    "action": "queue",
+    "target": [
+     3,
+     5,
+     16
+    ]
+   }
+  },
+  {
+   "version": 3,
+   "actor": "operator",
+   "action": "record",
+   "key": "fdfc2eef-6956-43a3-8458-500ca5b9d1da",
+   "at": "2027-01-01T04:37:19.767Z",
+   "command": {
+    "key": "fdfc2eef-6956-43a3-8458-500ca5b9d1da",
+    "version": 2,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 4,
+   "actor": "director",
+   "action": "queue",
+   "key": "3d01bd25-3c07-44bc-bd9e-a349066ec9c2",
+   "at": "2027-01-01T04:37:20.561Z",
+   "command": {
+    "key": "3d01bd25-3c07-44bc-bd9e-a349066ec9c2",
+    "version": 3,
+    "action": "queue",
+    "target": [
+     3,
+     5,
+     16
+    ]
+   }
+  },
+  {
+   "version": 5,
+   "actor": "operator",
+   "action": "record",
+   "key": "13675cd0-d050-4842-9460-a6f453ecd016",
+   "at": "2027-01-01T04:37:20.673Z",
+   "command": {
+    "key": "13675cd0-d050-4842-9460-a6f453ecd016",
+    "version": 4,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 6,
+   "actor": "director",
+   "action": "queue",
+   "key": "30ce0053-a166-4b76-9e96-c215d3310868",
+   "at": "2027-01-01T04:37:20.809Z",
+   "command": {
+    "key": "30ce0053-a166-4b76-9e96-c215d3310868",
+    "version": 5,
+    "action": "queue",
+    "target": [
+     12,
+     14,
+     16
+    ]
+   }
+  },
+  {
+   "version": 7,
+   "actor": "operator",
+   "action": "record",
+   "key": "4407bef9-1703-4e37-9215-765196960826",
+   "at": "2027-01-01T04:37:20.951Z",
+   "command": {
+    "key": "4407bef9-1703-4e37-9215-765196960826",
+    "version": 6,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 8,
+   "actor": "director",
+   "action": "queue",
+   "key": "dc7cca2b-8a13-4828-8be4-7b7392bf837c",
+   "at": "2027-01-01T04:37:21.051Z",
+   "command": {
+    "key": "dc7cca2b-8a13-4828-8be4-7b7392bf837c",
+    "version": 7,
+    "action": "queue",
+    "target": [
+     12,
+     14,
+     16
+    ]
+   }
+  },
+  {
+   "version": 9,
+   "actor": "operator",
+   "action": "record",
+   "key": "91eaa58e-91e7-482f-942a-738d2362ed8b",
+   "at": "2027-01-01T04:37:21.106Z",
+   "command": {
+    "key": "91eaa58e-91e7-482f-942a-738d2362ed8b",
+    "version": 8,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 10,
+   "actor": "director",
+   "action": "queue",
+   "key": "2f3a09b7-38fb-484c-8e8f-e9376fe8a908",
+   "at": "2027-01-01T04:37:21.224Z",
+   "command": {
+    "key": "2f3a09b7-38fb-484c-8e8f-e9376fe8a908",
+    "version": 9,
+    "action": "queue",
+    "target": [
+     3,
+     5,
+     16
+    ]
+   }
+  },
+  {
+   "version": 11,
+   "actor": "operator",
+   "action": "record",
+   "key": "d41fb2e2-5c9a-44bc-a953-d66d8fb92dfc",
+   "at": "2027-01-01T04:37:21.292Z",
+   "command": {
+    "key": "d41fb2e2-5c9a-44bc-a953-d66d8fb92dfc",
+    "version": 10,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 12,
+   "actor": "director",
+   "action": "queue",
+   "key": "e17bbdf1-dbde-4390-8167-1a4f5f99c170",
+   "at": "2027-01-01T04:37:21.404Z",
+   "command": {
+    "key": "e17bbdf1-dbde-4390-8167-1a4f5f99c170",
+    "version": 11,
+    "action": "queue",
+    "target": [
+     3,
+     5,
+     16
+    ]
+   }
+  },
+  {
+   "version": 13,
+   "actor": "operator",
+   "action": "record",
+   "key": "e4a73f72-4bee-4eff-b1b8-eede43ffbdfa",
+   "at": "2027-01-01T04:37:21.500Z",
+   "command": {
+    "key": "e4a73f72-4bee-4eff-b1b8-eede43ffbdfa",
+    "version": 12,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 14,
+   "actor": "director",
+   "action": "queue",
+   "key": "eb819e10-e4c3-4613-b873-0956adfe5690",
+   "at": "2027-01-01T04:37:21.601Z",
+   "command": {
+    "key": "eb819e10-e4c3-4613-b873-0956adfe5690",
+    "version": 13,
+    "action": "queue",
+    "target": [
+     0,
+     2,
+     16
+    ]
+   }
+  },
+  {
+   "version": 15,
+   "actor": "operator",
+   "action": "record",
+   "key": "cd7daca1-1df7-438c-8310-95985bbca2b9",
+   "at": "2027-01-01T04:37:21.684Z",
+   "command": {
+    "key": "cd7daca1-1df7-438c-8310-95985bbca2b9",
+    "version": 14,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 16,
+   "actor": "director",
+   "action": "queue",
+   "key": "df1c7ca7-b469-40f3-acec-1a737e7f2480",
+   "at": "2027-01-01T04:37:21.831Z",
+   "command": {
+    "key": "df1c7ca7-b469-40f3-acec-1a737e7f2480",
+    "version": 15,
+    "action": "queue",
+    "target": [
+     0,
+     2,
+     16
+    ]
+   }
+  },
+  {
+   "version": 17,
+   "actor": "operator",
+   "action": "record",
+   "key": "5bf2d1ea-ec88-4147-9e00-d01ebe289258",
+   "at": "2027-01-01T04:37:21.933Z",
+   "command": {
+    "key": "5bf2d1ea-ec88-4147-9e00-d01ebe289258",
+    "version": 16,
+    "action": "record",
+    "stall": -1
+   }
+  },
+  {
+   "version": 18,
+   "actor": "director",
+   "action": "submit",
+   "key": "c20d01e8-d2ad-4b2f-a529-ba540ac0de24",
+   "at": "2027-01-01T04:37:22.194Z",
+   "command": {
+    "key": "c20d01e8-d2ad-4b2f-a529-ba540ac0de24",
+    "version": 17,
+    "action": "submit"
+   }
+  },
+  {
+   "version": 19,
+   "actor": "critic",
+   "action": "publish",
+   "key": "77aa8245-6609-4d32-bfce-12ebab6692fa",
+   "at": "2027-01-01T04:37:22.340Z",
+   "command": {
+    "key": "77aa8245-6609-4d32-bfce-12ebab6692fa",
+    "version": 18,
+    "action": "publish"
+   }
+  }
+ ]
+}

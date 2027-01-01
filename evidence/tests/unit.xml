@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="60 seeded three-cube certificates pass the verifier" time="16.345525" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\certificates.test.cjs"/>
+	<testcase name="smallest concession equals brute force over every edit set up to size two" time="28.375582" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\edits.test.cjs"/>
+	<testcase name="40 seeded two-cube shows: value and first target equal the exhaustive table" time="9.776674" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\oracle.test.cjs"/>
+	<testcase name="one seeded three-cube show equals the exhaustive table" time="11.770159" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\oracle.test.cjs"/>
+	<testcase name="float tolerance: application and referee probabilities agree to 1e-12 and losses exactly" time="0.005647" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\oracle.test.cjs"/>
+	<testsuite name="geometry and motion" time="0.010480" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="Gamma38">
+		<testcase name="cell numbers map to coordinates" time="0.003611" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="four projections of the opening, worked by hand" time="0.000483" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="a step may not wrap from one row to the next" time="0.000996" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="a step may not wrap from one level to the next" time="0.000352" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="two cubes may not exchange cells" time="0.000313" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="a cube may enter a cell vacated on the same beat" time="0.000812" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="the stall of the leading cube is a collision" time="0.000294" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="three movers are refused" time="0.000222" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="a stationary cube cannot stall, and only one stall is allowed" time="0.000384" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="a used stall stays used on later beats" time="0.000495" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+	</testsuite>
+	<testsuite name="images, wall and cost" time="0.006018" disabled="0" errors="0" tests="6" failures="0" skipped="0" hostname="Gamma38">
+		<testcase name="an extra dark pixel breaks a cue" time="0.000682" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="the caretaker's seal needs two frames" time="0.000494" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="a stalled move still costs its energy but does not reduce focus" time="0.000807" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="halves round upward" time="0.000222" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="placements separate occupied sets from label assignments" time="0.000945" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="identical looking placements stay distinct" time="0.002195" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+	</testsuite>
+	<testsuite name="score validation" time="0.016412" disabled="0" errors="0" tests="3" failures="0" skipped="0" hostname="Gamma38">
+		<testcase name="supplied scores are valid" time="0.001212" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="each malformed field is reported" time="0.001901" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="an unattainable image is well formed and reaches the analysis" time="0.012621" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+	</testsuite>
+	<testsuite name="policy and certificates" time="1.887774" disabled="0" errors="0" tests="10" failures="0" skipped="0" hostname="Gamma38">
+		<testcase name="The Twins: certificate is accepted as optimal" time="0.276875" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="The Ferryman: certificate is accepted as optimal" time="0.376043" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="verifier rejects an absent branch" time="0.039681" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="verifier rejects an altered value" time="0.050671" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="verifier rejects a cycle or wrong successor" time="0.052425" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="verifier rejects an inflated alternative" time="0.038538" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="a legal but dearer policy is not called optimal" time="0.799028" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="the early matinee works uninterrupted but cannot be guaranteed" time="0.120733" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="nearest-cue director fails where the policy is guaranteed" time="0.116915" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+		<testcase name="an opening that shows the seal cannot be repaired by edits" time="0.014049" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\rules.test.cjs"/>
+	</testsuite>
+	<!-- tests 34 -->
+	<!-- suites 4 -->
+	<!-- pass 34 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 28620.5881 -->
+</testsuites>

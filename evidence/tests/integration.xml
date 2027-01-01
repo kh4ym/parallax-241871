@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="two replicas racing to open a show with no row accept exactly one" time="7.579966" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="the same command sent to both replicas is accepted once with one answer" time="0.020401" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="a repeated key returns the original response after later decisions; a changed meaning conflicts" time="0.080045" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="error classes 400, 401, 403 and 409 leave the journal unchanged" time="0.171521" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="an instruction that one stall would ruin is refused" time="0.062211" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="sign-out and expiry are honoured by the other replica" time="0.131546" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="a held show lock ends in a bounded wait while another show proceeds" time="4.117375" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="a stalled performance is published, pinned versions are exact and replay agrees" time="0.843226" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="the database refuses to change journal rows and published shows" time="0.222631" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="an accepted concession becomes a linked show and the original score is kept" time="0.340746" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="without Redis decisions continue; without PostgreSQL the answer is 503, not an unopened show" time="4.249691" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<testcase name="a starter database with shows is upgraded without losing a command" time="3.625013" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\integration.test.cjs"/>
+	<!-- tests 12 -->
+	<!-- suites 0 -->
+	<!-- pass 12 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 22038.5028 -->
+</testsuites>
