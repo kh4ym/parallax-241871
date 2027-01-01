@@ -23,6 +23,7 @@ function SignIn() {
   const dispatch = useDispatch();
   const expired = useSelector((s) => s.session.expired);
   const [form, set] = useState({ name: "director", password: "" });
+  const [shown, show] = useState(false);
   const [state, setState] = useState({});
   return (
     <main className="login">
@@ -57,13 +58,21 @@ function SignIn() {
         <label>
           Password
           <input
-            type="password"
+            type={shown ? "text" : "password"}
             autoComplete="current-password"
             required
             minLength={8}
             value={form.password}
             onChange={(e) => set({ ...form, password: e.target.value })}
           />
+        </label>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={shown}
+            onChange={(e) => show(e.target.checked)}
+          />
+          Show password
         </label>
         <button className="primary" disabled={state.busy}>
           {state.busy ? "Signing in…" : "Sign in"}

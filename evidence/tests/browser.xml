@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="journey 1: three desks take a show from opening to publication, with a stall" time="41.473373" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\browser.test.cjs"/>
-	<testcase name="journey 2: a preview never moves the live show; a pinned version survives a lost connection" time="3.161487" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\browser.test.cjs"/>
-	<testcase name="journey 3: the matinee dispute ends in an accepted concession" time="2.313531" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\browser.test.cjs"/>
-	<testcase name="journey 4: caretaker's studio on a phone, an expired session and sign-out" time="1.012573" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\browser.test.cjs"/>
+	<testcase name="journey 1: three desks take a show from opening to publication, with a stall" time="29.727268" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\browser.test.cjs"/>
+	<testcase name="journey 2: a preview never moves the live show; a pinned version survives a lost connection" time="3.296598" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\browser.test.cjs"/>
+	<testcase name="journey 3: the matinee dispute ends in an accepted concession" time="1.906359" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\browser.test.cjs"/>
+	<testcase name="journey 4: caretaker's studio on a phone, an expired session and sign-out" time="1.251438" classname="test" file="C:\Users\CBT.GAMMA38.004\Documents\paper\khayyam 241871\Parallax\tests\browser.test.cjs"/>
 	<!-- tests 4 -->
 	<!-- suites 0 -->
 	<!-- pass 4 -->
@@ -11,5 +11,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 49482.0634 -->
+	<!-- duration_ms 37121.2285 -->
 </testsuites>

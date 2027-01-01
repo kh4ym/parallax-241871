@@ -27,7 +27,13 @@ async function desk(role, show, size = { width: 1280, height: 900 }) {
   page.on("pageerror", (e) => page.errors.push(e.message));
   await page.goto(`${base}/show/${show}/stage`);
   await page.getByLabel("Desk").selectOption(role);
-  await page.getByLabel("Password").fill(pass(role));
+  await page.getByLabel("Password", { exact: true }).fill(pass(role));
+  const secret = page.getByLabel("Password", { exact: true });
+  await page.getByLabel("Show password").check();
+  assert.equal(await secret.getAttribute("type"), "text");
+  await page.getByLabel("Show password").uncheck();
+  assert.equal(await secret.getAttribute("type"), "password");
+  if (role === "director") await snap(page, "0-sign-in");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.getByTestId("phase").waitFor();
   return page;
@@ -177,7 +183,7 @@ test("journey 4: caretaker's studio on a phone, an expired session and sign-out"
   await c.getByText("Your session has ended").waitFor();
   await snap(c, "10-expired");
   await c.getByLabel("Desk").selectOption("critic");
-  await c.getByLabel("Password").fill(pass("critic"));
+  await c.getByLabel("Password", { exact: true }).fill(pass("critic"));
   await click(c, "Sign in");
   await click(c, "Sign out");
   await c.getByRole("heading", { name: "Sign in to a desk" }).waitFor();

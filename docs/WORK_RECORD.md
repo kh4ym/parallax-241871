@@ -42,3 +42,4 @@ Acceptance check automated; formatting and types pass; unit, integration and bro
 - The merge message of `b93176b` says "self-reviewed". That refers to automated checks run by the AI assistant. The student's review is the checklist above.
 - The image was built from `b93176b`. Later commits change documents, evidence, scripts, test set-up limits and the default Prometheus port.
 - One integration run failed in its set-up while five heavy jobs ran together on the lab computer. It passed alone and again after the start limit was raised from 15 to 45 seconds.
+- After version 2.0.0 the scanner version was pinned, the console was restyled, a "Show password" option was added and the report was expanded. The released image does not contain the interface change.

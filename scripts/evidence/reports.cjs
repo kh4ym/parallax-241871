@@ -14,7 +14,7 @@ const fs = require("node:fs"),
   await p.goto(`${process.env.BASE_URL}/show/${show}/journal`);
   await p.getByLabel("Desk").selectOption("critic");
   await p
-    .getByLabel("Password")
+    .getByLabel("Password", { exact: true })
     .fill(process.env.CRITIC_PASSWORD || "critic-local");
   await p.getByRole("button", { name: "Sign in" }).click();
   await p.getByTestId("verdict").waitFor();

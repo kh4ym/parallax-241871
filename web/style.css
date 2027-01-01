@@ -421,3 +421,55 @@ dd {
 .screen .px {
   min-height: 30px;
 }
+
+/* Presentation */
+.top {
+  box-shadow: 0 2px 8px rgb(29 36 48 / 25%);
+}
+.brand {
+  letter-spacing: 0.04em;
+}
+h2 {
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--line);
+}
+.status,
+.note,
+.login form {
+  box-shadow: 0 1px 3px rgb(29 36 48 / 10%);
+}
+.status {
+  border-left: 5px solid var(--go);
+}
+button:hover:not(:disabled):not(.px) {
+  box-shadow: 0 1px 4px rgb(29 36 48 / 25%);
+}
+.primary {
+  font-weight: 600;
+}
+.login form {
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--go);
+  border-radius: 8px;
+}
+.login .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.check input {
+  width: 18px;
+  min-height: 18px;
+  height: 18px;
+}
+@media print {
+  .status,
+  .note {
+    box-shadow: none;
+  }
+}
+.login h1 {
+  margin-bottom: 14px;
+}
