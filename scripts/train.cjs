@@ -3,7 +3,11 @@ const fs = require("node:fs");
 const crypto = require("node:crypto");
 const raw = fs.readFileSync("data/studio.json", "utf8").replace(/\r\n/g, "\n");
 const rows = JSON.parse(raw);
-const dataHash = crypto.createHash("sha256").update(raw).digest("hex").slice(0, 16);
+const dataHash = crypto
+  .createHash("sha256")
+  .update(raw)
+  .digest("hex")
+  .slice(0, 16);
 const x = (s) => [1, s.contrast / 100, s.focus / 100, s.haze / 25];
 const sigma = (z) => 1 / (1 + Math.exp(-z));
 const mean = (a) => a.reduce((n, v) => n + v, 0) / a.length;

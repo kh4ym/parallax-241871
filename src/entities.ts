@@ -1,4 +1,10 @@
-import { Column, Entity, Index, PrimaryColumn, PrimaryGeneratedColumn } from "typeorm";
+import {
+  Column,
+  Entity,
+  Index,
+  PrimaryColumn,
+  PrimaryGeneratedColumn,
+} from "typeorm";
 import type { Model, Score, Edit } from "./stage";
 import type { Command, State } from "./show";
 
@@ -37,7 +43,8 @@ export class Decision {
   @Column("simple-json", { nullable: true }) response!: unknown;
   @Column({ name: "score_id" }) scoreId!: string;
   @Column({ name: "model_id" }) modelId!: string;
-  @Column({ name: "request_id", type: "varchar", nullable: true }) requestId!: string | null;
+  @Column({ name: "request_id", type: "varchar", nullable: true }) requestId!:
+    string | null;
   @Column() at!: string;
 }
 @Entity("revoked")

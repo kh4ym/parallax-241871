@@ -1,28 +1,23 @@
-const { score, project } = require("../dist/stage");
-function catalogue(cue) {
-  const poses = [],
-    occupancy = new Map();
-  function visit(a) {
-    if (a.length === score.home.length) {
-      const masks = project(a);
-      if (!cue.masks.every((m, i) => m.every((p) => masks[i].includes(p))))
-        return;
-      const key = [...a].sort((a, b) => a - b).join("/");
-      occupancy.set(key, (occupancy.get(key) || 0) + 1);
-      poses.push({ cells: a, wall: masks[3] });
-      return;
-    }
-    for (let i = 0; i < 18; i++) {
-      if (score.blocked.includes(i) || a.includes(i)) continue;
-      visit([...a, i]);
-    }
-  }
-  visit([]);
-  return {
-    tick: cue.tick,
-    placements: poses.length,
-    sculptures: occupancy.size,
-    examples: poses.slice(0, 6),
-  };
-}
-console.log(JSON.stringify(score.cues.map(catalogue), null, 2));
+// Static placements for every cue: node scripts/gallery.cjs [score.json]
+const fs = require("node:fs");
+const { loadData, placements, project } = require("../dist/stage");
+const score = process.argv[2]
+  ? JSON.parse(fs.readFileSync(process.argv[2]))
+  : loadData(process.env.SCORE === "tide" ? "tide" : "orbit");
+console.log(
+  JSON.stringify(
+    score.cues.map((c) => {
+      const p = placements(score, c.masks);
+      return {
+        tick: c.tick,
+        occupiedSets: p.sets.length,
+        labelAssignments: p.assignments.length,
+        examples: p.assignments
+          .slice(0, 6)
+          .map((cells) => ({ cells, wall: project(cells)[3] })),
+      };
+    }),
+    null,
+    2,
+  ),
+);

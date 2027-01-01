@@ -1,0 +1,23 @@
+groups:
+  - name: parallax
+    rules:
+      - alert: RedundancyLost
+        expr: sum(up{job="parallax"}) < 2
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: Only {{ $value }} of 2 API replicas can be scraped
+          evidence: Service health panel, docker compose ps, last log lines of the missing replica
+          first_response: docker compose up -d --no-build --wait east west
+          recovery: both replicas report up for 30 seconds and X-Node shows both names
+      - alert: DegradedExperience
+        expr: >
+          histogram_quantile(0.95, sum by (le) (rate(parallax_http_seconds_bucket{kind="api"}[1m]))) > 0.5
+          or sum(rate(parallax_http_seconds_count{kind="api",status=~"5.."}[1m])) / sum(rate(parallax_http_seconds_count{kind="api"}[1m])) > 0.01
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: API p95 above 500 ms or more than 1% server failures for one minute
+          evidence: p95, failure rate and cache panels, then the request log filtered by status 503
+          first_response: check PostgreSQL health first, then Redis, then the slowest requests by identifier
+          recovery: p95 below 500 ms and failures below 1% for two minutes

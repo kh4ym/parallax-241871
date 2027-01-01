@@ -1,60 +1,90 @@
+# A distinct project name keeps this stack apart from any other on the same host.
+name: ${PROJECT:-plx241871}
 x-api: &api
-  image: ${IMAGE:-parallax:local}
-  build: .
-  environment:
-    DATABASE_URL: postgres://stage:${DB_PASSWORD:?}@db:5432/stage
-    REDIS_URL: redis://cache:6379
-    JWT_SECRET: ${JWT_SECRET:?}
-    DIRECTOR_PASSWORD: ${DIRECTOR_PASSWORD:?}
-    OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:?}
-    CRITIC_PASSWORD: ${CRITIC_PASSWORD:?}
+  image: ${IMAGE:-plx241871:local}
+  restart: unless-stopped
   depends_on:
-    db:
-      condition: service_healthy
-    cache:
-      condition: service_started
+    migrate: {condition: service_completed_successfully}
+    cache: {condition: service_started}
+  networks: [inside]
   healthcheck:
-    test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1))"]
+    test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
     interval: 5s
     timeout: 4s
     retries: 20
+x-env: &env
+  DATABASE_URL: postgres://stage:${DB_PASSWORD:?}@db:5432/stage
+  REDIS_URL: redis://cache:6379
+  SCORE: ${SCORE:-orbit}
+  SESSION_SECONDS: ${SESSION_SECONDS:-2700}
+  JWT_SECRET: ${JWT_SECRET:?}
+  DIRECTOR_PASSWORD: ${DIRECTOR_PASSWORD:?}
+  OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:?}
+  CRITIC_PASSWORD: ${CRITIC_PASSWORD:?}
 services:
   db:
     image: postgres:17-alpine
+    restart: unless-stopped
+    networks: [inside]
     environment:
       POSTGRES_USER: stage
       POSTGRES_PASSWORD: ${DB_PASSWORD:?}
       POSTGRES_DB: stage
-    volumes:
-      - pg:/var/lib/postgresql/data
-      - ./ops/schema.sql:/docker-entrypoint-initdb.d/01.sql:ro
+    volumes: ["pg:/var/lib/postgresql/data"]
     healthcheck:
       test: ["CMD-SHELL","pg_isready -U stage -d stage -h 127.0.0.1"]
       interval: 3s
       retries: 30
   cache:
     image: redis:7-alpine
-  east: *api
-  west: *api
+    restart: unless-stopped
+    networks: [inside]
+    command: ["redis-server","--save","","--maxmemory","64mb","--maxmemory-policy","allkeys-lru"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+  migrate:
+    image: ${IMAGE:-plx241871:local}
+    networks: [inside]
+    environment: {<<: *env}
+    command: ["node","dist/migrate.js"]
+    depends_on:
+      db: {condition: service_healthy}
+  east:
+    <<: *api
+    environment: {<<: *env, INSTANCE: east}
+  west:
+    <<: *api
+    environment: {<<: *env, INSTANCE: west}
   edge:
     image: nginx:alpine
-    ports: ["127.0.0.1:8080:80"]
+    restart: unless-stopped
+    networks: [inside, outside]
+    ports: ["127.0.0.1:${EDGE_PORT:-18080}:80"]
     volumes: ["./ops/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
     depends_on:
       east: {condition: service_healthy}
       west: {condition: service_healthy}
   prometheus:
     image: prom/prometheus:v3.5.0
-    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
-    ports: ["127.0.0.1:9090:9090"]
+    networks: [inside, outside]
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-19090}:9090"]
   grafana:
     image: grafana/grafana:12.1.0
+    networks: [inside, outside]
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?}
-    ports: ["127.0.0.1:3100:3000"]
+    ports: ["127.0.0.1:${GRAFANA_PORT:-13100}:3000"]
     volumes:
       - ./ops/datasource.yml:/etc/grafana/provisioning/datasources/stage.yml:ro
       - ./ops/dashboard.yml:/etc/grafana/provisioning/dashboards/stage.yml:ro
       - ./ops/board.json:/var/lib/grafana/dashboards/board.json:ro
+# PostgreSQL and Redis sit only on the internal network and publish no port.
+networks:
+  inside: {internal: true}
+  outside: {}
 volumes:
   pg:

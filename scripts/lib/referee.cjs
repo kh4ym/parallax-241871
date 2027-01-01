@@ -8,17 +8,31 @@ const sorted = (o) =>
   Array.isArray(o)
     ? o.map(sorted)
     : o && typeof o === "object"
-      ? Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => [k, sorted(v)]))
+      ? Object.fromEntries(
+          Object.entries(o)
+            .sort(([a], [b]) => (a < b ? -1 : 1))
+            .map(([k, v]) => [k, sorted(v)]),
+        )
       : o;
 const id = (o) =>
-  crypto.createHash("sha256").update(JSON.stringify(sorted(o))).digest("hex").slice(0, 16);
+  crypto
+    .createHash("sha256")
+    .update(JSON.stringify(sorted(o)))
+    .digest("hex")
+    .slice(0, 16);
 const marks = (cells) => new Set(cells.map(at).map((p) => p.x + p.y + 5 * p.z));
 const screens = (cells) => {
   const ps = cells.map(at);
-  return [ps.map((p) => p.x + 3 * p.z), ps.map((p) => p.y + 3 * p.z), ps.map((p) => p.x + 3 * p.y)].map((a) => new Set(a));
+  return [
+    ps.map((p) => p.x + 3 * p.z),
+    ps.map((p) => p.y + 3 * p.z),
+    ps.map((p) => p.x + 3 * p.y),
+  ].map((a) => new Set(a));
 };
-const equal = (set, list) => set.size === new Set(list).size && list.every((v) => set.has(v));
-const key = (t, cells, used) => t + "|" + cells.join(",") + "|" + (used ? 1 : 0);
+const equal = (set, list) =>
+  set.size === new Set(list).size && list.every((v) => set.has(v));
+const key = (t, cells, used) =>
+  t + "|" + cells.join(",") + "|" + (used ? 1 : 0);
 const parse = (k) => {
   const [t, c, u] = k.split("|");
   return { t: +t, cells: c.split(",").map(Number), used: u === "1" };
@@ -43,7 +57,9 @@ function meet(a0, a1, b0, b1) {
   const i = rate.findIndex((r) => r !== 0);
   if (i < 0) return gap.every((g) => g === 0);
   const s = -gap[i] / rate[i];
-  return s >= 0 && s <= 1 && gap.every((g, j) => Math.abs(g + s * rate[j]) < 1e-9);
+  return (
+    s >= 0 && s <= 1 && gap.every((g, j) => Math.abs(g + s * rate[j]) < 1e-9)
+  );
 }
 function geometry(score, from, to) {
   if (!Array.isArray(to) || to.length !== from.length) return "shape";
@@ -51,7 +67,8 @@ function geometry(score, from, to) {
   for (let i = 0; i < to.length; i++) {
     if (!Number.isInteger(to[i]) || to[i] < 0 || to[i] > 17) return "outside";
     if (score.blocked.includes(to[i])) return "blocked";
-    const p = at(from[i]), q = at(to[i]);
+    const p = at(from[i]),
+      q = at(to[i]);
     const d = Math.abs(p.x - q.x) + Math.abs(p.y - q.y) + Math.abs(p.z - q.z);
     if (d > 1) return "step";
     moved += d;
@@ -59,12 +76,14 @@ function geometry(score, from, to) {
   if (moved > 2) return "movers";
   for (let i = 0; i < to.length; i++)
     for (let j = 0; j < i; j++)
-      if (meet(at(from[i]), at(to[i]), at(from[j]), at(to[j]))) return "meeting";
+      if (meet(at(from[i]), at(to[i]), at(from[j]), at(to[j])))
+        return "meeting";
   return null;
 }
 function instructions(score, cells) {
   const steps = cells.map((c) => {
-    const p = at(c), out = [c];
+    const p = at(c),
+      out = [c];
     for (const k of ["x", "y", "z"])
       for (const d of [-1, 1]) {
         const q = { ...p, [k]: p[k] + d };
@@ -93,13 +112,30 @@ function play(score, model, t, from, target, outcome) {
   const before = marks(from);
   const cue = score.cues.find((c) => c.tick === beat);
   if (new Set(cells).size < cells.length) fail = "collision";
-  else if (score.seal.every((s) => now.has(s) || before.has(s))) fail = "breach";
-  else if (cue && screens(cells).some((s, i) => !equal(s, cue.masks[i]))) fail = "cue";
-  else if (beat === score.haze.length && cells.join() !== score.home.join()) fail = "home";
+  else if (score.seal.every((s) => now.has(s) || before.has(s)))
+    fail = "breach";
+  else if (cue && screens(cells).some((s, i) => !equal(s, cue.masks[i])))
+    fail = "cue";
+  else if (beat === score.haze.length && cells.join() !== score.home.join())
+    fail = "home";
   return { cells, fail, energy, loss };
 }
 const possibleOutcomes = (from, target, used) => [
   -1,
-  ...(used ? [] : target.map((c, i) => (c !== from[i] ? i : -1)).filter((i) => i >= 0)),
+  ...(used
+    ? []
+    : target.map((c, i) => (c !== from[i] ? i : -1)).filter((i) => i >= 0)),
 ];
-module.exports = { at, id, marks, screens, key, parse, chance, geometry, instructions, play, possibleOutcomes };
+module.exports = {
+  at,
+  id,
+  marks,
+  screens,
+  key,
+  parse,
+  chance,
+  geometry,
+  instructions,
+  play,
+  possibleOutcomes,
+};
